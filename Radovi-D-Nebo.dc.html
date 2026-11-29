@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Izabrani radovi, pravac D: Zakrivljeni red</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&amp;family=Roboto+Mono:wght@500&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A9CBF0}a:hover{color:#FFFFFF}
+em{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:300;letter-spacing:0}
+h1,h2{font-family:'Newsreader',Georgia,serif;letter-spacing:-0.025em !important}
+.clb:hover{background:#10305C !important;color:#FFFFFF !important}
+.clb:focus-visible,.pvx:focus-visible{outline:2px solid #A9CBF0;outline-offset:3px}
+</style>
+</helmet>
+<section style="position: relative; width: 1440px; height: 1000px; overflow: hidden; background: #0B2448; color: #FFFFFF; font-family: 'Inter Tight', system-ui, sans-serif;">
+
+<div style="position: relative; z-index: 2; padding: 104px 56px 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;">
+<h2 style="margin: 0; font-weight: 300; font-size: 92px; line-height: 0.98; letter-spacing: -0.04em;">Izabrani <em style="color: #A9CBF0;">radovi</em></h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; color: #B9CCE4; max-width: 36ch;">Pređite mišem preko projekta da ga zaustavite, kliknite da pogledate sajt.</p>
+</div>
+
+<div onMouseLeave="{{ release }}" style="position: absolute; left: 0; right: 0; top: 330px; height: 520px; perspective: 1168.09px; perspective-origin: 50% 39%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);">
+<sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="5">
+<div aria-hidden="true" onMouseEnter="{{ tile.hold }}" onClick="{{ tile.open }}" style="position: absolute; left: 363px; top: 50px; width: 714px; height: 300px; cursor: pointer; transform-style: preserve-3d; transform: {{ tile.transform }}; visibility: {{ tile.visibility }};">
+<sc-for list="{{ tile.slices }}" as="s" hint-placeholder-count="16">
+<div style="position: absolute; top: 0; left: {{ s.left }}; width: {{ s.width }}; height: 300px; overflow: hidden; background: #10305C; border-radius: {{ s.radius }}; transform: {{ s.transform }};">
+<img src="{{ tile.img }}" alt="" draggable="false" style="position: absolute; top: 0; left: {{ s.imgLeft }}; width: 714px; height: 300px; max-width: none; object-fit: cover; object-position: center;">
+</div>
+</sc-for>
+<span style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) translateZ(20px); display: inline-flex; align-items: stretch; border-radius: 12px; background: rgba(8,28,58,.9); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 14px 36px rgba(0,0,0,.45); font-size: 15px; font-weight: 600; white-space: nowrap; opacity: {{ tile.hint }}; transition: opacity .35s;"><span style="padding: 12px 20px;">Pogledaj sajt</span><span aria-hidden="true" style="display: grid; place-items: center; width: 46px; box-shadow: inset 1px 0 0 rgba(255,255,255,.16);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A9CBF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg></span></span>
+<div style="position: absolute; left: 0; right: 0; top: 318px; display: flex; justify-content: space-between; gap: 12px; font-size: 17px; transform: translateZ(0.5px);">
+<span style="font-weight: 500;">{{ tile.name }}</span>
+<span style="color: #A9CBF0;">{{ tile.status }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+
+<ul style="position: absolute; z-index: 2; left: 56px; right: 56px; bottom: 48px; margin: 0; padding: 0; list-style: none; display: flex; justify-content: center; gap: 4px 12px; flex-wrap: wrap;">
+<sc-for list="{{ names }}" as="n" hint-placeholder-count="5">
+<li><button class="clb" type="button" onMouseEnter="{{ n.hold }}" onFocus="{{ n.hold }}" onMouseLeave="{{ release }}" onBlur="{{ release }}" onClick="{{ n.open }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: {{ n.bg }}; color: {{ n.color }}; font: 400 16px 'Inter Tight', sans-serif; cursor: pointer;">{{ n.name }}</button></li>
+</sc-for>
+</ul>
+
+<sc-if value="{{ previewOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Pregled sajta {{ preview.name }}" onClick="{{ close }}" style="position: absolute; inset: 0; z-index: 10; background: rgba(8,28,58,.82); display: flex; align-items: center; justify-content: center; padding: 40px;">
+<div onClick="{{ stop }}" style="width: 1100px; border-radius: 12px; background: #10305C; box-shadow: 0 40px 120px rgba(0,0,0,.6); overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 24px 24px 20px 28px;">
+<div><h3 style="margin: 0; font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -0.035em;">{{ preview.name }}</h3><p style="margin: 8px 0 0; font-size: 16px; color: #B9CCE4;">{{ preview.type }} · <span style="color: #A9CBF0;">{{ preview.status }}</span></p></div>
+<button class="pvx" type="button" aria-label="Zatvori pregled" onClick="{{ close }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #FFFFFF; display: grid; place-items: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="margin: 0 24px 24px; border-radius: 8px; overflow: hidden; background: #173D70;">
+<div style="height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 14px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #2A63A8;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #2A63A8;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #2A63A8;"></span></div>
+<img src="{{ preview.img }}" alt="{{ preview.alt }}" style="width: 100%; height: auto; display: block;">
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 0, held: -1, preview: -1 };
+    this.target = null;
+  }
+  componentDidMount() {
+    this.last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000));
+      this.last = now;
+      let p = this.state.phase;
+      if (this.target !== null) {
+        const d = this.target - p;
+        p = Math.abs(d) < 0.02 ? this.target : p + d * Math.min(1, dt * 7); // ease the held tile to the centre
+      } else {
+        p += (57.213 / 5) * dt; // one tile every 5s
+      }
+      if (p !== this.state.phase) this.setState({ phase: p });
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  renderVals() {
+    // geometry for a 1440px row: tile 714x300 (the screenshots' own 2.38:1), 50deg curve, radius 730.05px
+    const H = 300, ASPECT = 2.38, SLICES = 16, R = 730.05, UNIT = 23.5444, SWEEP = 143.0325, PITCH = 57.213, LIMIT = 78.0179;
+    const share = ASPECT / SLICES;
+    const u = (n) => (n * H).toFixed(3) + 'px';
+    const turn = (d) => 'translateZ(' + R + 'px) rotateY(' + d.toFixed(4) + 'deg) translateZ(-' + R + 'px)';
+    const data = [
+      { name: 'Trgoimpex W', type: 'Građevina, Novi Sad', status: 'Uskoro online', img: './assets/c2abfb0dcc8984e1687f38e62ee6d851.jpg', alt: 'Početna strana sajta Trgoimpex W' },
+      { name: 'Luka Vučić', type: 'Fotograf i videograf', status: 'Uskoro online', img: './assets/65aebf8116cd02fd8dea95cf33da66c8.jpg', alt: 'Početna strana sajta fotografa Luke Vučića' },
+      { name: 'Građevinska firma', type: 'Koncept početne strane', status: 'Koncept', img: './assets/6c2f5e846838a76b9186d2d93167ee71.jpg', alt: 'Koncept sajta za građevinsku firmu' },
+      { name: 'Elektroinstalacije', type: 'Koncept početne strane', status: 'Koncept', img: './assets/be59bb49231feb044e6d0259fb8a4c8c.jpg', alt: 'Koncept sajta za elektroinstalacije' },
+      { name: 'Industrijska oprema', type: 'Koncept početne strane', status: 'Koncept', img: './assets/153086e24567adef792ec13692242ee0.jpg', alt: 'Koncept sajta za industrijsku opremu' }
+    ];
+    const span = 2 * SWEEP, phase = this.state.phase;
+    const angleOf = (t) => (((t * PITCH + phase) % span) + span) % span - SWEEP;
+    const easing = this.target !== null && this.target !== phase;
+    const hold = (t) => { this.target = phase - angleOf(t); this.setState({ held: t }); };
+    const release = () => { this.target = null; this.setState({ held: -1 }); };
+    const open = (t) => this.setState({ preview: t });
+    const slices = Array.from({ length: SLICES }, (_, k) => ({
+      left: u((ASPECT - share) / 2),
+      width: k === SLICES - 1 ? u(share) : 'calc(' + u(share) + ' + 1px)',
+      imgLeft: u(-k * share),
+      radius: k === 0 ? '8px 0 0 8px' : (k === SLICES - 1 ? '0 8px 8px 0' : '0'),
+      transform: turn((ASPECT / 2 - (k + 0.5) * share) * UNIT)
+    }));
+    const tiles = data.map((d, t) => {
+      const a = angleOf(t);
+      return {
+        ...d, slices,
+        transform: turn(a),
+        visibility: Math.abs(a) > LIMIT ? 'hidden' : 'visible',
+        hint: this.state.held === t ? 1 : 0,
+        hold: () => { if (!easing) hold(t); }, // ignore tiles sliding under a still cursor
+        open: () => open(t)
+      };
+    });
+    const names = data.map((d, t) => ({
+      name: d.name,
+      bg: this.state.held === t ? '#10305C' : 'transparent',
+      color: this.state.held === t ? '#FFFFFF' : '#B9CCE4',
+      hold: () => hold(t),
+      open: () => open(t)
+    }));
+    const p = this.state.preview;
+    return {
+      tiles, names, release,
+      previewOpen: p >= 0,
+      preview: p >= 0 ? data[p] : data[0],
+      close: () => this.setState({ preview: -1 }),
+      stop: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Izabrani radovi, pravac A: Indeks</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#D98A93}a:hover{color:#F3E9E4}
+em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.row:focus-visible{outline:2px solid #D98A93;outline-offset:4px}
+</style>
+</helmet>
+<section style="width: 1440px; height: 1100px; box-sizing: border-box; padding: 104px 56px; background: #12070A; color: #F3E9E4; font-family: 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column; gap: 64px;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;">
+<h2 style="margin: 0; font-weight: 300; font-size: 92px; line-height: 0.98; letter-spacing: -0.04em;">Izabrani <em style="color: #D98A93;">radovi</em></h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; color: #CDB9B4; max-width: 36ch;">Pređite mišem preko imena projekta i pogledajte sajt.</p>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: start; flex-grow: 1;">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="5">
+<li style="border-bottom: 1px solid rgba(243,233,228,.12);">
+<button class="row" type="button" onMouseEnter="{{ item.pick }}" onFocus="{{ item.pick }}" onClick="{{ item.pick }}" style="width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 26px 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font-family: inherit; opacity: {{ item.opacity }}; transition: opacity .4s;">
+<span style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-weight: 300; font-size: 56px; line-height: 1; letter-spacing: -0.04em; color: {{ item.color }}; transform: translateX({{ item.shift }}); transition: transform .5s cubic-bezier(.2,.7,.1,1), color .4s;">{{ item.name }}</span>
+<span style="font-size: 16px; color: #CDB9B4;">{{ item.type }}</span>
+</span>
+<span style="font-size: 14px; color: #D98A93; white-space: nowrap;">{{ item.status }}</span>
+</button>
+</li>
+</sc-for>
+</ul>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 16px;">
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #1C0B10;">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="1">
+<img src="{{ item.img }}" alt="{{ item.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: {{ item.show }}; transform: scale({{ item.scale }}); transition: opacity .6s, transform 1.2s cubic-bezier(.2,.7,.1,1);">
+</sc-for>
+</div>
+<figcaption style="display: flex; justify-content: space-between; gap: 24px; font-size: 16px; color: #CDB9B4;"><span>{{ current.name }} · {{ current.what }}</span><span>{{ position }}</span></figcaption>
+</figure>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: 0 }; }
+  renderVals() {
+    const data = [
+      { name: 'Trgoimpex W', type: 'Građevina, Novi Sad', status: 'Uskoro online', what: 'sajt sa 10 strana, redizajn', img: './assets/c2abfb0dcc8984e1687f38e62ee6d851.jpg', alt: 'Početna strana sajta Trgoimpex W' },
+      { name: 'Luka Vučić', type: 'Fotograf i videograf', status: 'Uskoro online', what: 'lični brend, galerija i zakazivanje', img: './assets/65aebf8116cd02fd8dea95cf33da66c8.jpg', alt: 'Početna strana sajta fotografa Luke Vučića' },
+      { name: 'Građevinska firma', type: 'Koncept početne strane', status: 'Koncept', what: 'koncept početne strane', img: './assets/6c2f5e846838a76b9186d2d93167ee71.jpg', alt: 'Koncept sajta za građevinsku firmu' },
+      { name: 'Elektroinstalacije', type: 'Koncept početne strane', status: 'Koncept', what: 'koncept početne strane', img: './assets/be59bb49231feb044e6d0259fb8a4c8c.jpg', alt: 'Koncept sajta za elektroinstalacije' },
+      { name: 'Industrijska oprema', type: 'Koncept početne strane', status: 'Koncept', what: 'koncept početne strane', img: './assets/153086e24567adef792ec13692242ee0.jpg', alt: 'Koncept sajta za industrijsku opremu' }
+    ];
+    const a = this.state.active;
+    const items = data.map((d, i) => ({
+      ...d,
+      opacity: i === a ? 1 : 0.38,
+      color: i === a ? '#D98A93' : '#F3E9E4',
+      shift: i === a ? '16px' : '0px',
+      show: i === a ? 1 : 0,
+      scale: i === a ? 1 : 1.06,
+      pick: () => this.setState({ active: i })
+    }));
+    return { items, current: data[a], position: (a + 1) + ' / ' + data.length };
+  }
+}
+</script>
+</body>
+</html>
