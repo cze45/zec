@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Hero, laptop i telefon sa dizajnima</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;1,6..72,300;1,6..72,500&amp;family=Roboto+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#12070A}a:hover{color:#8E2A3A}
+em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:500;letter-spacing:inherit}
+/* white photo backgrounds vanish into the page: lift 243 to 255, then multiply */
+.ph{position:absolute;display:block;mix-blend-mode:multiply;filter:brightness(1.05) contrast(1.02)}
+.btn:hover{background:#3A0913 !important;color:#F3E9E4 !important}
+.ghost:hover{background:rgba(90,15,30,.06) !important}
+.btn:focus-visible,.ghost:focus-visible{outline:2px solid #8E2A3A;outline-offset:3px}
+/* spiral of tumbling cards shown on both screens */
+@keyframes zTumble{from{transform:rotateY(0deg) rotateX(62deg)}to{transform:rotateY(360deg) rotateX(62deg)}}
+@keyframes zFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.col{animation:zFloat 7s ease-in-out infinite}
+.win{position:absolute;left:-180px;top:-110px;width:360px;height:220px;transform-style:preserve-3d;animation:zTumble 9s linear infinite}
+.face{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.bar3{position:absolute;left:16px;top:14px;display:flex;gap:6px}
+.bar3 span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}
+.art{position:absolute;left:16px;right:16px;top:40px;bottom:16px}
+.art svg{display:block;width:100%;height:100%}
+.scr a{color:#FFFFFF}
+.scr em{font-family:inherit;font-weight:inherit;letter-spacing:inherit}
+@media (prefers-reduced-motion: reduce){.win,.col{animation-play-state:paused}}
+/* screens: a flat plane tilted in 3D under a px perspective, so canvas zoom cannot skew it */
+.scrL{transform-origin:0 0;transform:matrix3d(0.14519899,-0.13018198,0.16882299,0,0.065091339,0.26650531,-0.0086410828,0,0,0,1,0,180.36235,251.98687,0,1)}
+.scrP{transform-origin:0 0;transform:matrix3d(0.38381503,0.026728163,-0.22827228,0,0.065353444,0.25488239,0.27976729,0,0,0,1,0,28.797552,28.435501,0,1)}
+</style>
+</helmet>
+<section style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #F7F0EE; color: #12070A; font-family: 'Inter Tight', system-ui, sans-serif;">
+
+<div aria-hidden="true" style="position: absolute; right: -120px; top: 80px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(217,138,147,.28), rgba(217,138,147,0));"></div>
+
+<header style="position: absolute; left: 56px; right: 56px; top: 0; height: 84px; display: flex; align-items: center; justify-content: space-between; z-index: 3;">
+<a href="#" style="font-size: 26px; font-weight: 500; letter-spacing: -0.04em; text-decoration: none;">zec<span style="color: #8E2A3A;">.</span></a>
+<nav aria-label="Glavna navigacija" style="display: flex; gap: 32px; font-size: 16px;">
+<a href="#radovi" style="text-decoration: none;">Radovi</a>
+<a href="#usluge" style="text-decoration: none;">Usluge</a>
+<a href="#faq" style="text-decoration: none;">Pitanja</a>
+</nav>
+<a class="btn" href="#kontakt" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: #5A0F1E; color: #F3E9E4; font-weight: 500; font-size: 15px; text-decoration: none;">Zakaži poziv</a>
+</header>
+
+<div style="position: absolute; left: 56px; top: 210px; width: 600px; z-index: 2;">
+<p style="margin: 0 0 22px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: #5A0F1E;"><span style="width: 28px; height: 2px; background: #8E2A3A;"></span>Sajtovi · Reklame · UI/UX</p>
+<h1 style="margin: 0; font-weight: 300; font-size: 104px; line-height: 0.95; letter-spacing: -0.045em;">Sajtovi koji<br><em style="color: #8E2A3A;">donose</em> upite</h1>
+<p style="margin: 30px 0 0; max-width: 36ch; font-size: 20px; line-height: 1.5; color: #4A3337;">Pravim sajtove i reklame za firme, sam, od prve skice do objave. Sajt je online za oko 14 dana.</p>
+<div style="margin-top: 34px; display: flex; gap: 12px;">
+<a class="btn" href="#kontakt" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #5A0F1E; color: #F3E9E4; font-weight: 500; font-size: 16px; text-decoration: none;">Zakaži besplatan poziv <span aria-hidden="true">↗</span></a>
+<a class="ghost" href="#usluge" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(90,15,30,.3); font-weight: 500; font-size: 16px; text-decoration: none;">Pogledaj usluge</a>
+</div>
+
+</div>
+
+<div class="scr" aria-hidden="true">
+<img class="ph" src="./assets/ad9dcac4d9dc6f60b8694002c45df5c2.jpg" alt="" style="left: 700px; top: 70px; width: 640px; height: 795px;">
+<div style="position: absolute; left: 700px; top: 70px; width: 0; height: 0; perspective: 1000px; perspective-origin: 0 0;"><div class="scrL" style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; overflow: hidden;"><div style="position: relative; width: 1440px; height: 900px; overflow: hidden; color: #FFFFFF; font-family: 'Inter Tight', system-ui, sans-serif; background: linear-gradient(115deg, #4A0C18 0%, #7A1D2E 45%, #B4505D 100%);">
+
+<header style="position: absolute; left: 48px; right: 48px; top: 28px; display: flex; justify-content: space-between; align-items: center;">
+<a href="#" style="font-size: 72px; font-weight: 600; letter-spacing: -0.04em; text-decoration: none;">zec<span style="color: #F2B8BE;">.</span></a>
+
+</header>
+
+<div aria-hidden="true" style="position: absolute; left: 1090px; top: 172px; width: 0; height: 0; perspective: 1400px; transform: scale(1.12);">
+<div class="col" style="position: absolute; left: 0; top: 0; transform-style: preserve-3d;">
+<sc-for list="{{ winsL }}" as="w" hint-placeholder-count="9">
+<div style="position: absolute; left: {{ w.x }}; top: {{ w.y }}; transform-style: preserve-3d;">
+<div class="win" style="animation-delay: {{ w.delay }};">
+<div class="face" style="background: {{ w.bg }}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 30px 60px rgba(40,4,12,.35);">
+<div class="bar3"><span></span><span></span><span></span></div>
+
+<sc-if value="{{ w.layout }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="6" width="312" height="22" rx="6" fill="rgba(255,255,255,.28)" stroke="none"></rect>
+<rect x="8" y="38" width="96" height="74" rx="8" fill="rgba(255,255,255,.16)" stroke="none"></rect>
+<rect x="116" y="38" width="96" height="74" rx="8" stroke-dasharray="5 6" stroke-opacity=".7"></rect>
+<rect x="224" y="38" width="96" height="74" rx="8" fill="rgba(255,255,255,.16)" stroke="none"></rect>
+<rect x="8" y="122" width="312" height="34" rx="8" fill="rgba(255,255,255,.1)" stroke="none"></rect>
+<rect x="134" y="54" width="96" height="74" rx="8" fill="rgba(255,255,255,.42)" transform="rotate(-7 182 91)"></rect>
+<path d="M212 104v24l6-6 5 11 4-2-5-11h9z" fill="#FFFFFF" stroke="#7A1D2E" stroke-width="1.5"></path>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.type }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="1.5">
+<line x1="4" y1="40" x2="324" y2="40" stroke-dasharray="4 5" stroke-opacity=".5"></line>
+<line x1="4" y1="64" x2="324" y2="64" stroke-dasharray="4 5" stroke-opacity=".5"></line>
+<line x1="4" y1="128" x2="324" y2="128" stroke-opacity=".85"></line>
+<path d="M34 128 L88 40 L142 128 M58 98 H118" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="88" cy="40" r="5" fill="#7A1D2E" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle cx="34" cy="128" r="5" fill="#7A1D2E" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle cx="142" cy="128" r="5" fill="#7A1D2E" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<path d="M88 40 C112 40 128 30 140 16" stroke-dasharray="3 4" stroke-opacity=".7"></path>
+<g stroke="none" fill="#FFFFFF"><rect x="186" y="74" width="120" height="20" rx="5"></rect><rect x="186" y="102" width="88" height="11" rx="4" fill-opacity=".7"></rect><rect x="186" y="118" width="104" height="6" rx="3" fill-opacity=".4"></rect></g>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.color }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5">
+<rect x="8" y="12" width="56" height="140" rx="10" fill="#F5EFEB"></rect>
+<rect x="72" y="12" width="56" height="140" rx="10" fill="#F2B8BE"></rect>
+<rect x="136" y="12" width="56" height="140" rx="10" fill="#D98A93"></rect>
+<rect x="200" y="12" width="56" height="140" rx="10" fill="#8E2A3A"></rect>
+<rect x="264" y="12" width="56" height="140" rx="10" fill="#12070A"></rect>
+<rect x="131" y="7" width="66" height="150" rx="14" stroke="#FFFFFF" stroke-width="3"></rect>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.photo }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+<rect x="20" y="10" width="288" height="144" rx="10" fill="rgba(255,255,255,.1)" stroke="none"></rect>
+<path d="M30 154 L104 78 L150 118 L204 64 L298 154 Z" fill="rgba(255,255,255,.32)" stroke="none"></path>
+<circle cx="250" cy="46" r="15" fill="#FFFFFF" stroke="none"></circle>
+<g stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 5"><line x1="116" y1="10" x2="116" y2="154"></line><line x1="212" y1="10" x2="212" y2="154"></line><line x1="20" y1="58" x2="308" y2="58"></line><line x1="20" y1="106" x2="308" y2="106"></line></g>
+<g stroke-width="3"><path d="M12 26V2h24"></path><path d="M292 2h24v24"></path><path d="M316 138v24h-24"></path><path d="M36 162H12v-24"></path></g>
+<rect x="190" y="44" width="28" height="28" rx="3" stroke-width="1.5"></rect>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.hier }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2">
+<rect x="8" y="10" width="236" height="30" rx="6" fill="#FFFFFF" stroke="none"></rect>
+<rect x="8" y="54" width="170" height="14" rx="5" fill="rgba(255,255,255,.65)" stroke="none"></rect>
+<rect x="8" y="82" width="260" height="7" rx="3.5" fill="rgba(255,255,255,.35)" stroke="none"></rect>
+<rect x="8" y="96" width="240" height="7" rx="3.5" fill="rgba(255,255,255,.35)" stroke="none"></rect>
+<rect x="8" y="110" width="200" height="7" rx="3.5" fill="rgba(255,255,255,.35)" stroke="none"></rect>
+<rect x="9" y="129" width="94" height="26" rx="13"></rect>
+<g fill="#FFFFFF" stroke="none"><circle cx="304" cy="25" r="10"></circle><circle cx="304" cy="61" r="6.5" fill-opacity=".7"></circle><circle cx="304" cy="99" r="4" fill-opacity=".45"></circle></g>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.balance }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="88" cy="72" r="40" fill="rgba(255,255,255,.32)" stroke="none"></circle>
+<rect x="206" y="82" width="30" height="30" rx="4" fill="rgba(255,255,255,.55)" stroke="none"></rect>
+<rect x="244" y="82" width="30" height="30" rx="4" fill="rgba(255,255,255,.55)" stroke="none"></rect>
+<rect x="225" y="48" width="30" height="30" rx="4" fill="rgba(255,255,255,.8)" stroke="none"></rect>
+<line x1="36" y1="114" x2="292" y2="114" stroke-width="4"></line>
+<path d="M164 117 L144 154 H184 Z" fill="rgba(255,255,255,.3)"></path>
+<line x1="96" y1="156" x2="232" y2="156" stroke-opacity=".4"></line>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.rhythm }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round">
+<g stroke="none">
+<rect x="20" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="58" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+<rect x="96" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="134" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+<rect x="172" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="210" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+<rect x="248" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="286" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+</g>
+<line x1="12" y1="116" x2="316" y2="116" stroke-opacity=".5"></line>
+<g><path d="M40 134h16M40 129v10M56 129v10"></path><path d="M78 134h16M78 129v10M94 129v10"></path><path d="M116 134h16M116 129v10M132 129v10"></path></g></svg></div>
+</sc-if>
+
+<sc-if value="{{ w.seo }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="8" width="304" height="34" rx="17" stroke-opacity=".85"></rect>
+<circle cx="34" cy="25" r="7"></circle><path d="M39 30l6 6"></path>
+<rect x="56" y="21" width="120" height="8" rx="4" fill="rgba(255,255,255,.55)" stroke="none"></rect>
+<rect x="12" y="54" width="304" height="46" rx="10" fill="rgba(255,255,255,.22)" stroke="none"></rect>
+<path d="M40 65l3.6 7.3 8 1.2-5.8 5.6 1.4 8L40 83.3l-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#FFFFFF" stroke="none"></path>
+<rect x="68" y="66" width="150" height="8" rx="4" fill="#FFFFFF" stroke="none"></rect>
+<rect x="68" y="80" width="200" height="6" rx="3" fill="rgba(255,255,255,.5)" stroke="none"></rect>
+<path d="M294 88V66m-8 8l8-8 8 8"></path>
+<g stroke="none"><rect x="24" y="112" width="130" height="7" rx="3.5" fill="rgba(255,255,255,.35)"></rect><rect x="24" y="124" width="190" height="5" rx="2.5" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="140" width="120" height="7" rx="3.5" fill="rgba(255,255,255,.35)"></rect><rect x="24" y="152" width="170" height="5" rx="2.5" fill="rgba(255,255,255,.2)"></rect></g>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.ads }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="10" width="190" height="144" rx="12" fill="rgba(255,255,255,.2)" stroke="none"></rect>
+<rect x="24" y="22" width="34" height="18" rx="5" fill="#FFFFFF" stroke="none"></rect><rect x="24" y="56" width="140" height="14" rx="4" fill="#FFFFFF" stroke="none"></rect>
+<rect x="24" y="78" width="110" height="8" rx="4" fill="rgba(255,255,255,.5)" stroke="none"></rect>
+<rect x="25" y="113" width="84" height="28" rx="14"></rect>
+<path d="M80 108l-5-6M90 104v-8M100 108l5-6" stroke-width="1.8"></path>
+<path d="M88 122v24l6-6 5 11 4-2-5-11h9z" fill="#FFFFFF" stroke="#7A1D2E" stroke-width="1.5"></path>
+<g stroke="none"><rect x="222" y="116" width="20" height="38" rx="4" fill="rgba(255,255,255,.35)"></rect><rect x="252" y="88" width="20" height="66" rx="4" fill="rgba(255,255,255,.55)"></rect><rect x="282" y="50" width="20" height="104" rx="4" fill="rgba(255,255,255,.85)"></rect></g>
+<path d="M220 98L258 68 300 28"></path><path d="M286 26h15v15"></path>
+</svg></div>
+</sc-if>
+
+</div>
+<div class="face back" style="background: {{ w.back }}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);"></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 56px; top: 312px;">
+<h1 style="margin: 0; font-weight: 500; font-size: 150px; line-height: 0.92; letter-spacing: -0.05em;">Dizajn,<br>sloj po sloj</h1>
+</div>
+
+
+
+
+
+
+
+</div><span style="position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.14), rgba(255,255,255,0) 38%); pointer-events: none;"></span></div></div>
+<img class="ph" src="./assets/84d37e3f8faf79f99902359059cbc90a.jpg" alt="" style="left: 600px; top: 470px; width: 290px; height: 360px;">
+<div style="position: absolute; left: 600px; top: 470px; width: 290px; height: 360px; clip-path: polygon(35.47px 46.23px, 35.18px 44.93px, 35.06px 43.60px, 35.09px 42.26px, 35.28px 40.94px, 35.62px 39.65px, 36.12px 38.41px, 36.76px 37.23px, 37.54px 36.14px, 38.43px 35.15px, 39.45px 34.28px, 40.55px 33.53px, 41.74px 32.92px, 42.99px 32.45px, 44.29px 32.13px, 45.62px 31.97px, 46.95px 31.97px, 151.45px 38.08px, 152.75px 38.20px, 154.04px 38.41px, 155.31px 38.71px, 156.56px 39.10px, 157.77px 39.57px, 158.95px 40.13px, 160.09px 40.77px, 161.18px 41.48px, 162.22px 42.27px, 163.20px 43.13px, 164.12px 44.06px, 164.97px 45.05px, 165.75px 46.09px, 166.46px 47.19px, 167.09px 48.33px, 167.64px 49.52px, 264.22px 278.80px, 264.75px 280.29px, 265.11px 281.84px, 265.28px 283.41px, 265.27px 285.00px, 265.08px 286.57px, 264.71px 288.11px, 264.17px 289.60px, 263.46px 291.01px, 262.59px 292.33px, 261.57px 293.55px, 260.43px 294.64px, 259.16px 295.59px, 257.79px 296.39px, 256.34px 297.03px, 254.83px 297.49px, 253.27px 297.78px, 133.38px 312.89px, 131.06px 313.08px, 128.72px 313.06px, 126.40px 312.83px, 124.10px 312.40px, 121.86px 311.77px, 119.68px 310.94px, 117.58px 309.92px, 115.58px 308.71px, 113.69px 307.33px, 111.94px 305.80px, 110.33px 304.11px, 108.87px 302.28px, 107.58px 300.34px, 106.48px 298.28px, 105.55px 296.14px, 104.82px 293.92px); -webkit-clip-path: polygon(35.47px 46.23px, 35.18px 44.93px, 35.06px 43.60px, 35.09px 42.26px, 35.28px 40.94px, 35.62px 39.65px, 36.12px 38.41px, 36.76px 37.23px, 37.54px 36.14px, 38.43px 35.15px, 39.45px 34.28px, 40.55px 33.53px, 41.74px 32.92px, 42.99px 32.45px, 44.29px 32.13px, 45.62px 31.97px, 46.95px 31.97px, 151.45px 38.08px, 152.75px 38.20px, 154.04px 38.41px, 155.31px 38.71px, 156.56px 39.10px, 157.77px 39.57px, 158.95px 40.13px, 160.09px 40.77px, 161.18px 41.48px, 162.22px 42.27px, 163.20px 43.13px, 164.12px 44.06px, 164.97px 45.05px, 165.75px 46.09px, 166.46px 47.19px, 167.09px 48.33px, 167.64px 49.52px, 264.22px 278.80px, 264.75px 280.29px, 265.11px 281.84px, 265.28px 283.41px, 265.27px 285.00px, 265.08px 286.57px, 264.71px 288.11px, 264.17px 289.60px, 263.46px 291.01px, 262.59px 292.33px, 261.57px 293.55px, 260.43px 294.64px, 259.16px 295.59px, 257.79px 296.39px, 256.34px 297.03px, 254.83px 297.49px, 253.27px 297.78px, 133.38px 312.89px, 131.06px 313.08px, 128.72px 313.06px, 126.40px 312.83px, 124.10px 312.40px, 121.86px 311.77px, 119.68px 310.94px, 117.58px 309.92px, 115.58px 308.71px, 113.69px 307.33px, 111.94px 305.80px, 110.33px 304.11px, 108.87px 302.28px, 107.58px 300.34px, 106.48px 298.28px, 105.55px 296.14px, 104.82px 293.92px);"><div style="position: absolute; left: 0px; top: 0px; width: 0; height: 0; perspective: 1000px; perspective-origin: 0 0"><div class="scrP" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden;"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #133E73; color: #FFFFFF; font-family: 'Inter Tight', system-ui, sans-serif;">
+
+<img src="./assets/a7d68f1a1363cbee9c01eb433d511ad9.webp" alt="" style="position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; object-position: 30% 60%; filter: blur(2px) saturate(.85) brightness(.82);">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,52,104,.72) 0%, rgba(22,72,140,.45) 45%, rgba(10,34,72,.55) 100%);"></div>
+
+
+
+<div style="position: absolute; left: 22px; right: 22px; top: 70px; z-index: 2;">
+<h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 92px; line-height: 0.95; letter-spacing: -0.03em;">Dizajn,<br><em style="font-style: italic;">sloj</em> po<br>sloj.</h1>
+
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 195px; top: 440px; width: 0; height: 0; perspective: 1400px; transform: scale(.66);">
+<div class="col" style="position: absolute; left: 0; top: 0; transform-style: preserve-3d;">
+<sc-for list="{{ winsP }}" as="w" hint-placeholder-count="9">
+<div style="position: absolute; left: {{ w.x }}; top: {{ w.y }}; transform-style: preserve-3d;">
+<div class="win" style="animation-delay: {{ w.delay }};">
+<div class="face" style="background: {{ w.bg }}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 30px 60px rgba(5,20,45,.35);">
+<div class="bar3"><span></span><span></span><span></span></div>
+
+<sc-if value="{{ w.layout }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="6" width="312" height="22" rx="6" fill="rgba(255,255,255,.28)" stroke="none"></rect>
+<rect x="8" y="38" width="96" height="74" rx="8" fill="rgba(255,255,255,.16)" stroke="none"></rect>
+<rect x="116" y="38" width="96" height="74" rx="8" stroke-dasharray="5 6" stroke-opacity=".7"></rect>
+<rect x="224" y="38" width="96" height="74" rx="8" fill="rgba(255,255,255,.16)" stroke="none"></rect>
+<rect x="8" y="122" width="312" height="34" rx="8" fill="rgba(255,255,255,.1)" stroke="none"></rect>
+<rect x="134" y="54" width="96" height="74" rx="8" fill="rgba(255,255,255,.42)" transform="rotate(-7 182 91)"></rect>
+<path d="M212 104v24l6-6 5 11 4-2-5-11h9z" fill="#FFFFFF" stroke="#1C4C8A" stroke-width="1.5"></path>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.type }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="1.5">
+<line x1="4" y1="40" x2="324" y2="40" stroke-dasharray="4 5" stroke-opacity=".5"></line>
+<line x1="4" y1="64" x2="324" y2="64" stroke-dasharray="4 5" stroke-opacity=".5"></line>
+<line x1="4" y1="128" x2="324" y2="128" stroke-opacity=".85"></line>
+<path d="M34 128 L88 40 L142 128 M58 98 H118" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="88" cy="40" r="5" fill="#1C4C8A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle cx="34" cy="128" r="5" fill="#1C4C8A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle cx="142" cy="128" r="5" fill="#1C4C8A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<path d="M88 40 C112 40 128 30 140 16" stroke-dasharray="3 4" stroke-opacity=".7"></path>
+<g stroke="none" fill="#FFFFFF"><rect x="186" y="74" width="120" height="20" rx="5"></rect><rect x="186" y="102" width="88" height="11" rx="4" fill-opacity=".7"></rect><rect x="186" y="118" width="104" height="6" rx="3" fill-opacity=".4"></rect></g>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.color }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5">
+<rect x="8" y="12" width="56" height="140" rx="10" fill="#F2F6FB"></rect>
+<rect x="72" y="12" width="56" height="140" rx="10" fill="#DCE9F7"></rect>
+<rect x="136" y="12" width="56" height="140" rx="10" fill="#8DB4E2"></rect>
+<rect x="200" y="12" width="56" height="140" rx="10" fill="#2A63A8"></rect>
+<rect x="264" y="12" width="56" height="140" rx="10" fill="#0E2A52"></rect>
+<rect x="131" y="7" width="66" height="150" rx="14" stroke="#FFFFFF" stroke-width="3"></rect>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.photo }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+<rect x="20" y="10" width="288" height="144" rx="10" fill="rgba(255,255,255,.1)" stroke="none"></rect>
+<path d="M30 154 L104 78 L150 118 L204 64 L298 154 Z" fill="rgba(255,255,255,.32)" stroke="none"></path>
+<circle cx="250" cy="46" r="15" fill="#FFFFFF" stroke="none"></circle>
+<g stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 5"><line x1="116" y1="10" x2="116" y2="154"></line><line x1="212" y1="10" x2="212" y2="154"></line><line x1="20" y1="58" x2="308" y2="58"></line><line x1="20" y1="106" x2="308" y2="106"></line></g>
+<g stroke-width="3"><path d="M12 26V2h24"></path><path d="M292 2h24v24"></path><path d="M316 138v24h-24"></path><path d="M36 162H12v-24"></path></g>
+<rect x="190" y="44" width="28" height="28" rx="3" stroke-width="1.5"></rect>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.hier }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2">
+<rect x="8" y="10" width="236" height="30" rx="6" fill="#FFFFFF" stroke="none"></rect>
+<rect x="8" y="54" width="170" height="14" rx="5" fill="rgba(255,255,255,.65)" stroke="none"></rect>
+<rect x="8" y="82" width="260" height="7" rx="3.5" fill="rgba(255,255,255,.35)" stroke="none"></rect>
+<rect x="8" y="96" width="240" height="7" rx="3.5" fill="rgba(255,255,255,.35)" stroke="none"></rect>
+<rect x="8" y="110" width="200" height="7" rx="3.5" fill="rgba(255,255,255,.35)" stroke="none"></rect>
+<rect x="9" y="129" width="94" height="26" rx="13"></rect>
+<g fill="#FFFFFF" stroke="none"><circle cx="304" cy="25" r="10"></circle><circle cx="304" cy="61" r="6.5" fill-opacity=".7"></circle><circle cx="304" cy="99" r="4" fill-opacity=".45"></circle></g>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.balance }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="88" cy="72" r="40" fill="rgba(255,255,255,.32)" stroke="none"></circle>
+<rect x="206" y="82" width="30" height="30" rx="4" fill="rgba(255,255,255,.55)" stroke="none"></rect>
+<rect x="244" y="82" width="30" height="30" rx="4" fill="rgba(255,255,255,.55)" stroke="none"></rect>
+<rect x="225" y="48" width="30" height="30" rx="4" fill="rgba(255,255,255,.8)" stroke="none"></rect>
+<line x1="36" y1="114" x2="292" y2="114" stroke-width="4"></line>
+<path d="M164 117 L144 154 H184 Z" fill="rgba(255,255,255,.3)"></path>
+<line x1="96" y1="156" x2="232" y2="156" stroke-opacity=".4"></line>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.rhythm }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round">
+<g stroke="none">
+<rect x="20" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="58" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+<rect x="96" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="134" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+<rect x="172" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="210" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+<rect x="248" y="60" width="18" height="56" rx="4" fill="rgba(255,255,255,.5)"></rect><rect x="286" y="24" width="18" height="92" rx="4" fill="rgba(255,255,255,.85)"></rect>
+</g>
+<line x1="12" y1="116" x2="316" y2="116" stroke-opacity=".5"></line>
+<g><path d="M40 134h16M40 129v10M56 129v10"></path><path d="M78 134h16M78 129v10M94 129v10"></path><path d="M116 134h16M116 129v10M132 129v10"></path></g></svg></div>
+</sc-if>
+
+<sc-if value="{{ w.seo }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="8" width="304" height="34" rx="17" stroke-opacity=".85"></rect>
+<circle cx="34" cy="25" r="7"></circle><path d="M39 30l6 6"></path>
+<rect x="56" y="21" width="120" height="8" rx="4" fill="rgba(255,255,255,.55)" stroke="none"></rect>
+<rect x="12" y="54" width="304" height="46" rx="10" fill="rgba(255,255,255,.22)" stroke="none"></rect>
+<path d="M40 65l3.6 7.3 8 1.2-5.8 5.6 1.4 8L40 83.3l-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#FFFFFF" stroke="none"></path>
+<rect x="68" y="66" width="150" height="8" rx="4" fill="#FFFFFF" stroke="none"></rect>
+<rect x="68" y="80" width="200" height="6" rx="3" fill="rgba(255,255,255,.5)" stroke="none"></rect>
+<path d="M294 88V66m-8 8l8-8 8 8"></path>
+<g stroke="none"><rect x="24" y="112" width="130" height="7" rx="3.5" fill="rgba(255,255,255,.35)"></rect><rect x="24" y="124" width="190" height="5" rx="2.5" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="140" width="120" height="7" rx="3.5" fill="rgba(255,255,255,.35)"></rect><rect x="24" y="152" width="170" height="5" rx="2.5" fill="rgba(255,255,255,.2)"></rect></g>
+</svg></div>
+</sc-if>
+
+<sc-if value="{{ w.ads }}" hint-placeholder-val="{{ false }}">
+<div class="art"><svg viewBox="0 0 328 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="10" width="190" height="144" rx="12" fill="rgba(255,255,255,.2)" stroke="none"></rect>
+<rect x="24" y="22" width="34" height="18" rx="5" fill="#FFFFFF" stroke="none"></rect><rect x="24" y="56" width="140" height="14" rx="4" fill="#FFFFFF" stroke="none"></rect>
+<rect x="24" y="78" width="110" height="8" rx="4" fill="rgba(255,255,255,.5)" stroke="none"></rect>
+<rect x="25" y="113" width="84" height="28" rx="14"></rect>
+<path d="M80 108l-5-6M90 104v-8M100 108l5-6" stroke-width="1.8"></path>
+<path d="M88 122v24l6-6 5 11 4-2-5-11h9z" fill="#FFFFFF" stroke="#1C4C8A" stroke-width="1.5"></path>
+<g stroke="none"><rect x="222" y="116" width="20" height="38" rx="4" fill="rgba(255,255,255,.35)"></rect><rect x="252" y="88" width="20" height="66" rx="4" fill="rgba(255,255,255,.55)"></rect><rect x="282" y="50" width="20" height="104" rx="4" fill="rgba(255,255,255,.85)"></rect></g>
+<path d="M220 98L258 68 300 28"></path><path d="M286 26h15v15"></path>
+</svg></div>
+</sc-if>
+
+</div>
+<div class="face back" style="background: {{ w.back }}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);"></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+</div><span style="position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.14), rgba(255,255,255,0) 38%); pointer-events: none;"></span></div></div></div>
+</div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // nine design-segment cards per spiral: bordeaux on the laptop, blue on the phone
+    const kinds = ['layout', 'type', 'color', 'photo', 'hier', 'balance', 'rhythm', 'seo', 'ads'];
+    const mk = (tones) => kinds.map((k, i) => ({
+      x: Math.round(Math.sin(i * 0.55) * 60) + 'px',
+      y: (i * 62) + 'px',
+      delay: (-i * 0.42) + 's',
+      bg: 'linear-gradient(160deg, ' + tones[i] + ', ' + tones[Math.max(0, i - 2)] + ')',
+      back: tones[Math.max(0, i - 1)],
+      layout: k === 'layout', type: k === 'type', color: k === 'color', photo: k === 'photo', hier: k === 'hier',
+      balance: k === 'balance', rhythm: k === 'rhythm', seo: k === 'seo', ads: k === 'ads'
+    }));
+    return {
+      winsL: mk(['#6E1A2B', '#7D2234', '#8C2B3D', '#9A3446', '#A63E50', '#B34A5B', '#C05867', '#CC6673', '#D6747F']),
+      winsP: mk(['#163F75', '#1C4C8A', '#225797', '#2A63A8', '#3570B4', '#427DBF', '#548BC8', '#6699D0', '#79A7D8'])
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Zec, ceo sajt</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0;background:#12070A}
+a{color:inherit}a:hover{color:#F3E9E4}
+em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.hero-bg{background-image:linear-gradient(180deg,rgba(18,7,10,.35) 0%,rgba(18,7,10,0) 30%,rgba(18,7,10,0) 55%,rgba(18,7,10,.8) 100%),url("./assets/9067d2cf1abef067cf501bd5eaa214de.png");background-size:cover;background-position:center}
+.svc:hover{background:#5A0F1E !important}
+.work img{transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.work:hover img{transform:scale(1.06)}
+@media (max-width:1024px){.links{display:none !important}.two{grid-template-columns:minmax(0,1fr) !important}.four{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.three{grid-template-columns:minmax(0,1fr) !important}.work{grid-column:span 6 !important}}
+@media (max-width:640px){.hide-sm{display:none !important}.four{grid-template-columns:minmax(0,1fr) !important}}
+</style>
+</helmet>
+<div style="background: #12070A; color: #F3E9E4; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 18px; line-height: 1.55;">
+
+<header style="position: absolute; left: 0; right: 0; top: 0; z-index: 5;">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 56px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-sizing: border-box;">
+<a href="#top" style="font-size: 26px; font-weight: 500; letter-spacing: -0.04em; text-decoration: none; color: #F3E9E4;">zec<span style="color: #D98A93;">.</span></a>
+<nav class="links" aria-label="Glavna navigacija" style="display: flex; gap: 32px; font-size: 16px;">
+<a href="#radovi" style="text-decoration: none;">Radovi</a>
+<a href="#usluge" style="text-decoration: none;">Usluge</a>
+<a href="#paketi" style="text-decoration: none;">Paketi</a>
+<a href="#faq" style="text-decoration: none;">Pitanja</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px;">
+<button type="button" aria-label="Switch to English" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #F3E9E4; font: 500 14px 'Inter Tight', sans-serif;">EN</button>
+<button type="button" aria-label="Uključi svetlu temu" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #F3E9E4; display: grid; place-items: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+<a class="hide-sm" href="#kontakt" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #F3E9E4; color: #12070A; font-weight: 500; font-size: 16px; text-decoration: none;">Zakaži poziv</a>
+</div>
+</div>
+</header>
+
+<section id="top" class="hero-bg" style="min-height: 900px; display: flex; align-items: flex-end;">
+<div style="max-width: 1440px; width: 100%; margin: 0 auto; padding: 140px 56px 96px; box-sizing: border-box;">
+<h1 style="margin: 0; font-weight: 300; font-size: clamp(52px, 9.4vw, 146px); line-height: 0.95; letter-spacing: -0.045em;">Sajtovi i reklame<br>koji <em style="color: #D98A93; font-size: 1.08em;">rade</em> za vas</h1>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 64px; flex-wrap: wrap; margin-top: 40px;">
+<p style="margin: 0; max-width: 34ch; font-size: 21px; color: rgba(243,233,228,.88);">Dizajn i izrada sajtova, statičnih reklama i UI/UX za startape i firme koje žele da ih primete na internetu.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap;">
+<a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #F3E9E4; color: #12070A; font-weight: 500; font-size: 16px; text-decoration: none;">Zakaži besplatan poziv</a>
+<a href="#radovi" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: rgba(243,233,228,.1); color: #F3E9E4; box-shadow: inset 0 0 0 1px rgba(243,233,228,.35); font-weight: 500; font-size: 16px; text-decoration: none;">Pogledaj radove</a>
+</div>
+</div>
+</div>
+</section>
+
+
+
+<section id="radovi" style="display: flex; justify-content: center; background: #12070A;">
+<dc-import name="Radovi-D-Zakrivljeni-red" hint-size="1440px,1000px"></dc-import>
+</section>
+
+<section id="usluge" style="display: flex; justify-content: center; background: #1C0B10;">
+<dc-import name="Usluge-Bento" hint-size="1440px,1600px"></dc-import>
+</section>
+
+<section id="sta-dobijate" style="display: flex; justify-content: center; background: #12070A;">
+<dc-import name="Dobijate-Bento" hint-size="1440px,1600px"></dc-import>
+</section>
+
+<section style="padding: 120px 0; background: #3A0913;">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box;">
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.04em;">Kako <em style="color: #D98A93;">radimo</em></h2>
+<ol class="four" style="list-style: none; margin: 88px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px;">
+<li><div style="font: italic 400 120px/0.9 'Instrument Serif', serif; color: #D98A93; margin-bottom: 20px;">1</div><h3 style="margin: 0 0 10px; font-weight: 500; font-size: 22px;">Besplatan poziv</h3><p style="margin: 0; color: #E2CFCB;">Pričamo o vašem poslu, klijentima i tome šta sajt ili reklama treba da postigne.</p></li>
+<li><div style="font: italic 400 120px/0.9 'Instrument Serif', serif; color: #D98A93; margin-bottom: 20px;">2</div><h3 style="margin: 0 0 10px; font-weight: 500; font-size: 22px;">Predlog i koncept</h3><p style="margin: 0; color: #E2CFCB;">Dobijate ponudu i prvi izgled početne strane, pre nego što bilo šta platite.</p></li>
+<li><div style="font: italic 400 120px/0.9 'Instrument Serif', serif; color: #D98A93; margin-bottom: 20px;">3</div><h3 style="margin: 0 0 10px; font-weight: 500; font-size: 22px;">Izrada</h3><p style="margin: 0; color: #E2CFCB;">Pravim sajt, vi gledate napredak i javljate izmene.</p></li>
+<li><div style="font: italic 400 120px/0.9 'Instrument Serif', serif; color: #D98A93; margin-bottom: 20px;">4</div><h3 style="margin: 0 0 10px; font-weight: 500; font-size: 22px;">Objava</h3><p style="margin: 0; color: #E2CFCB;">Sajt ide online, povezujem domen, mejl i Google profil.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="paketi" style="padding: 120px 0;">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box;">
+<div class="two" style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: 88px;">
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.04em;">Paketi <em style="color: #D98A93;">reklama</em></h2>
+<p style="margin: 0; font-size: 21px; color: #CDB9B4; max-width: 40ch;">Statične reklame za društvene mreže. Cenu sajta dobijate posle besplatnog poziva, jer svaki posao je drugačiji.</p>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; flex-wrap: wrap; background: #5A0F1E; border-radius: 6px; padding: 48px; margin-bottom: 24px;">
+<p style="margin: 0; font-weight: 300; font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; max-width: 32ch;">Besplatna konsultacija i <em style="color: #D98A93;">3 besplatna primerka</em> reklame za vaš brend, pre nego što izaberete paket.</p>
+<a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #F3E9E4; color: #12070A; font-weight: 500; font-size: 16px; text-decoration: none;">Zatraži primerke</a>
+</div>
+<div class="three" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+<article style="background: #1C0B10; border-radius: 6px; padding: 40px; display: flex; flex-direction: column;"><h3 style="margin: 0; font-weight: 500; font-size: 20px;">Starter</h3><p style="margin: 12px 0 28px; font-weight: 300; font-size: 80px; line-height: 1; letter-spacing: -0.045em;">150 €</p><ul style="margin: 0 0 36px; padding-left: 20px; color: #CDB9B4; display: flex; flex-direction: column; gap: 12px; flex-grow: 1;"><li>3 statične reklame</li><li>Jedan format, post ili story</li><li>2 kruga izmena</li></ul><a href="#kontakt" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(243,233,228,.25); font-weight: 500; font-size: 16px; text-decoration: none;">Izaberi paket</a></article>
+<article style="background: #26111A; border-radius: 6px; padding: 40px; display: flex; flex-direction: column;"><h3 style="margin: 0; font-weight: 500; font-size: 20px;">Preporučeni</h3><p style="margin: 12px 0 28px; font-weight: 300; font-size: 80px; line-height: 1; letter-spacing: -0.045em;">250 €</p><ul style="margin: 0 0 36px; padding-left: 20px; color: #D9C6C1; display: flex; flex-direction: column; gap: 12px; flex-grow: 1;"><li>6 statičnih reklama</li><li>Post i story format</li><li>Tekst za reklame</li><li>3 kruga izmena</li></ul><a href="#kontakt" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #F3E9E4; color: #12070A; font-weight: 500; font-size: 16px; text-decoration: none;">Izaberi paket</a></article>
+<article style="background: #1C0B10; border-radius: 6px; padding: 40px; display: flex; flex-direction: column;"><h3 style="margin: 0; font-weight: 500; font-size: 20px;">Premium</h3><p style="margin: 12px 0 28px; font-weight: 300; font-size: 80px; line-height: 1; letter-spacing: -0.045em;">400 €</p><ul style="margin: 0 0 36px; padding-left: 20px; color: #CDB9B4; display: flex; flex-direction: column; gap: 12px; flex-grow: 1;"><li>10 statičnih reklama</li><li>Post, story i baner formati</li><li>Tekst i koncept kampanje</li><li>Neograničene izmene 14 dana</li></ul><a href="#kontakt" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(243,233,228,.25); font-weight: 500; font-size: 16px; text-decoration: none;">Izaberi paket</a></article>
+</div>
+</div>
+</section>
+
+<section style="padding: 120px 0; background: #1C0B10;">
+<div class="two" style="max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px 96px; align-items: end;">
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.04em;">Sa kim <em style="color: #D98A93;">radim</em></h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px;">
+<li style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap;"><span style="font-weight: 300; font-size: 76px; line-height: 1; letter-spacing: -0.04em;">Trgoimpex W</span><span style="color: #CDB9B4; font-size: 16px;">Građevina · Novi Sad</span></li>
+<li style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap;"><span style="font-weight: 300; font-size: 76px; line-height: 1; letter-spacing: -0.04em;">Luka Vučić</span><span style="color: #CDB9B4; font-size: 16px;">Foto i video · Novi Sad</span></li>
+</ul>
+</div>
+</section>
+
+<section id="faq" style="padding: 120px 0;">
+<div class="two" style="max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px 96px; align-items: start;">
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.04em;">Česta <em style="color: #D98A93;">pitanja</em></h2>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<details open="" style="background: #1C0B10; border-radius: 6px;"><summary style="cursor: pointer; padding: 24px 28px; font-weight: 500; font-size: 20px;">Koliko traje izrada sajta?</summary><p style="margin: 0; padding: 0 28px 26px; color: #CDB9B4;">Oko 14 dana od dogovora. Rok važi ako fotografije i podaci stignu u prvih nekoliko dana.</p></details>
+<details style="background: #1C0B10; border-radius: 6px;"><summary style="cursor: pointer; padding: 24px 28px; font-weight: 500; font-size: 20px;">Koliko košta sajt?</summary><p style="margin: 0; padding: 0 28px 26px; color: #CDB9B4;">Zavisi od broja strana i funkcija. Posle besplatnog poziva dobijate tačnu ponudu, bez obaveze.</p></details>
+<details style="background: #1C0B10; border-radius: 6px;"><summary style="cursor: pointer; padding: 24px 28px; font-weight: 500; font-size: 20px;">Šta mi treba da počnemo?</summary><p style="margin: 0; padding: 0 28px 26px; color: #CDB9B4;">Logo ako ga imate, fotografije i osnovni podaci o firmi. Tekst mogu da napišem ja.</p></details>
+<details style="background: #1C0B10; border-radius: 6px;"><summary style="cursor: pointer; padding: 24px 28px; font-weight: 500; font-size: 20px;">Šta su 3 besplatna primerka?</summary><p style="margin: 0; padding: 0 28px 26px; color: #CDB9B4;">Pre nego što izaberete paket reklama, napravim tri primera za vaš brend. Tako vidite pravac pre plaćanja.</p></details>
+<details style="background: #1C0B10; border-radius: 6px;"><summary style="cursor: pointer; padding: 24px 28px; font-weight: 500; font-size: 20px;">Mogu li kasnije da menjam sajt?</summary><p style="margin: 0; padding: 0 28px 26px; color: #CDB9B4;">Prvih mesec dana posle objave izmene su besplatne. Posle toga postoji mesečno održavanje, po dogovoru.</p></details>
+<details style="background: #1C0B10; border-radius: 6px;"><summary style="cursor: pointer; padding: 24px 28px; font-weight: 500; font-size: 20px;">Radite li sa firmama van Srbije?</summary><p style="margin: 0; padding: 0 28px 26px; color: #CDB9B4;">Da. Sajt može biti na srpskom, engleskom ili oba jezika, a dogovor ide preko poziva i mejla.</p></details>
+</div>
+</div>
+</section>
+
+<section id="kontakt" style="padding: 120px 0; background: #3A0913;">
+<div class="two" style="max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 96px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 28px;">
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.04em;">Hajde da <em style="color: #D98A93;">pričamo</em></h2>
+<p style="margin: 0; font-size: 21px; color: #E2CFCB;">Pošaljite upit ili pozovite. Odgovaram istog dana.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-weight: 300; font-size: 36px; letter-spacing: -0.02em;"><a href="mailto:zecdragan0207@gmail.com" style="text-decoration: none; overflow-wrap: anywhere;">zecdragan0207@gmail.com</a><a href="tel:+381631357785" style="text-decoration: none;">063 135 7785</a></div>
+</div>
+<form style="display: flex; flex-direction: column; gap: 20px; background: rgba(18,7,10,.35); border-radius: 6px; padding: 40px;">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #E2CFCB;">Ime<input name="name" style="font: 400 17px 'Inter Tight', sans-serif; color: #F3E9E4; background: rgba(243,233,228,.07); border: 0; border-radius: 6px; padding: 14px 16px; box-shadow: inset 0 0 0 1px rgba(243,233,228,.18);"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #E2CFCB;">Mejl<input name="email" type="email" style="font: 400 17px 'Inter Tight', sans-serif; color: #F3E9E4; background: rgba(243,233,228,.07); border: 0; border-radius: 6px; padding: 14px 16px; box-shadow: inset 0 0 0 1px rgba(243,233,228,.18);"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #E2CFCB;">Šta vam treba<select name="service" style="font: 400 17px 'Inter Tight', sans-serif; color: #F3E9E4; background: rgba(243,233,228,.07); border: 0; border-radius: 6px; padding: 14px 16px; box-shadow: inset 0 0 0 1px rgba(243,233,228,.18);"><option>Novi sajt</option><option>Redizajn sajta</option><option>Statične reklame</option><option>UI/UX dizajn</option><option>Besplatni poziv</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #E2CFCB;">Poruka<textarea name="message" rows="4" style="font: 400 17px 'Inter Tight', sans-serif; color: #F3E9E4; background: rgba(243,233,228,.07); border: 0; border-radius: 6px; padding: 14px 16px; box-shadow: inset 0 0 0 1px rgba(243,233,228,.18);"></textarea></label>
+<button type="button" style="align-self: flex-start; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #F3E9E4; color: #12070A; font: 500 16px 'Inter Tight', sans-serif;">Pošalji upit</button>
+</form>
+</div>
+</section>
+
+<footer style="padding: 40px 0 32px; overflow: hidden;">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box;">
+<p aria-hidden="true" style="margin: 0; font-weight: 300; font-size: clamp(120px, 30vw, 430px); line-height: 0.8; letter-spacing: -0.07em;">zec<span style="color: #D98A93;">.</span></p>
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; font-size: 15px; color: #CDB9B4;"><span>© 2026 Zec</span><span>Sajtovi, reklame i UI/UX dizajn</span><a href="#top" style="text-decoration: none;">Na vrh</a></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
