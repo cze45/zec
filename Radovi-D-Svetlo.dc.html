@@ -57,6 +57,7 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 24px 24px 20px 28px;">
 <div><h3 style="margin: 0; font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -0.035em;">{{ preview.name }}</h3><p style="margin: 8px 0 0; font-size: 16px; color: #6B5357;">{{ preview.type }} · <span style="color: #8E2A3A;">{{ preview.status }}</span></p></div>
 <div style="display: flex; align-items: center; gap: 12px;">
+<sc-if value="{{ preview.study }}" hint-placeholder-val="{{ false }}"><a href="{{ preview.study }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #5A0F1E; color: #5A0F1E; font-size: 15px; font-weight: 500; text-decoration: none;">O projektu →</a></sc-if>
 <sc-if value="{{ preview.live }}" hint-placeholder-val="{{ true }}"><a href="{{ preview.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #5A0F1E; color: #FBF5F3; font-size: 15px; font-weight: 500; text-decoration: none;">Otvori {{ preview.site }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg></a></sc-if>
 <button class="pvx" type="button" aria-label="Zatvori pregled" onClick="{{ close }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(90,15,30,0.044); color: #12070A; display: grid; place-items: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
@@ -102,7 +103,7 @@ class Component extends DCLogic {
     const u = (n) => (n * H).toFixed(3) + 'px';
     const turn = (d) => 'translateZ(' + R + 'px) rotateY(' + d.toFixed(4) + 'deg) translateZ(-' + R + 'px)';
     const data = [
-      { name: 'Trgoimpex W', type: 'Građevina, Novi Sad', status: 'Online', url: 'https://trgoimpexw.rs', site: 'trgoimpexw.rs', live: true, img: './assets/c2abfb0dcc8984e1687f38e62ee6d851.jpg', alt: 'Početna strana sajta Trgoimpex W' },
+      { name: 'Trgoimpex W', type: 'Građevina, Novi Sad', status: 'Online', url: 'https://trgoimpexw.rs', site: 'trgoimpexw.rs', live: true, study: 'trgoimpex.html', img: './assets/c2abfb0dcc8984e1687f38e62ee6d851.jpg', alt: 'Početna strana sajta Trgoimpex W' },
       { name: 'Luka Vučić', type: 'Fotograf i videograf', status: 'Uskoro online', img: './assets/65aebf8116cd02fd8dea95cf33da66c8.jpg', alt: 'Početna strana sajta fotografa Luke Vučića' },
       { name: 'Građevinska firma', type: 'Koncept početne strane', status: 'Koncept', img: './assets/6c2f5e846838a76b9186d2d93167ee71.jpg', alt: 'Koncept sajta za građevinsku firmu' },
       { name: 'Elektroinstalacije', type: 'Koncept početne strane', status: 'Koncept', img: './assets/be59bb49231feb044e6d0259fb8a4c8c.jpg', alt: 'Koncept sajta za elektroinstalacije' },
