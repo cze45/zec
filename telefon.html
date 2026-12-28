@@ -6,6 +6,10 @@
 <title>Dragan Zec | Sajtovi i reklame za firme</title>
 <meta name="description" content="Pravim sajtove i reklame za firme, od prve skice do objave. Sajt je online za oko 14 dana. Zakažite besplatan poziv.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://cze45.github.io/zec/">
+<script>addEventListener('scroll',function(){var c=document.documentElement.classList;c.toggle('scrolled',scrollY>8);c.toggle('past-hero',scrollY>innerHeight*0.6)},{passive:true})</script>
+<script>addEventListener('load',function(){var h=location.hash.slice(1),n=0;if(!h)return;var t=setInterval(function(){var e=document.getElementById(h);if(e&&e.offsetHeight)e.scrollIntoView();if(++n>10)stop()},150);function stop(){clearInterval(t)}addEventListener('wheel',stop,{once:true});addEventListener('touchstart',stop,{once:true})})</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dragan Zec","url":"https://cze45.github.io/zec/","jobTitle":"Izrada sajtova i reklama","telephone":"+381631357785"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dragan Zec | Sajtovi i reklame za firme">
 <meta property="og:description" content="Pravim sajtove i reklame za firme, od prve skice do objave. Sajt je online za oko 14 dana. Zakažite besplatan poziv.">
@@ -32,6 +36,8 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 .ghost{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(90,15,30,.3);font-size:16px;font-weight:500;text-decoration:none}
 .btn:focus-visible,.ghost:focus-visible,.ib:focus-visible{outline:2px solid #8E2A3A;outline-offset:3px}
 .ib{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(90,15,30,.06);color:#12070A}
+section[id]{scroll-margin-top:68px}
+.zh .cta{visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}.past-hero .zh .cta{visibility:visible;opacity:1}.scrolled .zh{box-shadow:0 1px 0 rgba(90,15,30,.12)}
 /* radovi: swipe strip */
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
@@ -80,19 +86,20 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 .fc a{display:flex;align-items:center;min-height:36px;font-size:16px;color:#8C7479;text-decoration:none}
 </style>
 </helmet>
-<div style="position: relative; width: 100%; overflow: hidden; background: #F7F0EE; color: #12070A; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 17px; line-height: 1.55;">
+<div style="position: relative; width: 100%; overflow: clip; background: #F7F0EE; color: #12070A; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 17px; line-height: 1.55;">
 
 <!-- header -->
-<header id="top" style="position: relative; z-index: 5; height: 68px; padding: 0 12px 0 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(247,240,238,.92);">
+<div id="top"></div>
+<header class="zh" style="position: sticky; top: 0; z-index: 5; height: 68px; padding: 0 12px 0 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(247,240,238,.96);">
 <a href="#top" style="font-size: 24px; font-weight: 500; letter-spacing: -0.04em; text-decoration: none;">zec<span style="color: #8E2A3A;">.</span></a>
 <div style="display: flex; align-items: center; gap: 8px;">
-<a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #5A0F1E; color: #FBF5F3; font-size: 15px; font-weight: 500; text-decoration: none;">Zakaži poziv</a>
+<a class="cta" href="#kontakt" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #5A0F1E; color: #FBF5F3; font-size: 15px; font-weight: 500; text-decoration: none;">Zakaži poziv</a>
 <button class="ib" type="button" aria-label="Otvori meni" aria-expanded="{{ menuAria }}" onClick="{{ openMenu }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
 </div>
 </header>
 
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="Meni" style="position: absolute; z-index: 20; left: 0; top: 0; width: 100%; height: 844px; box-sizing: border-box; padding: 0 12px 32px 20px; background: #F7F0EE; display: flex; flex-direction: column;">
+<div role="dialog" aria-modal="true" aria-label="Meni" style="position: fixed; z-index: 20; left: 0; top: 0; width: 100%; height: 100dvh; overflow-y: auto; box-sizing: border-box; padding: 0 12px 32px 20px; background: #F7F0EE; display: flex; flex-direction: column;">
 <div style="height: 68px; display: flex; align-items: center; justify-content: space-between;">
 <span style="font-size: 24px; font-weight: 500; letter-spacing: -0.04em;">zec<span style="color: #8E2A3A;">.</span></span>
 <button class="ib" type="button" aria-label="Zatvori meni" onClick="{{ closeMenu }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
@@ -117,14 +124,14 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 <p style="position: relative; margin: 0 0 18px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #5A0F1E;"><span style="width: 24px; height: 2px; background: #8E2A3A;"></span>Sajtovi · Reklame · UI/UX</p>
 <h1 style="position: relative; margin: 0; font-weight: 300; font-size: 58px; line-height: 0.95; letter-spacing: -0.045em;">Sajtovi koji<br><em style="color: #8E2A3A;">donose</em> upite</h1>
 <p style="position: relative; margin: 20px 0 0; font-size: 17px; line-height: 1.5; color: #4A3337;">Pravim sajtove i reklame za firme, sam, od prve skice do objave. Sajt je online za oko 14 dana.</p>
-<div style="position: relative; margin-top: 26px; display: flex; flex-direction: column; gap: 10px;">
+<div style="position: relative; max-width: 480px; margin-top: 26px; display: flex; flex-direction: column; gap: 10px;">
 <a class="btn" href="#kontakt">Zakaži besplatan poziv <span aria-hidden="true">→</span></a>
 <a class="ghost" href="#usluge">Pogledaj usluge</a>
 </div>
 <!-- the desktop hero's laptop and phone, scaled down: crop x 630-1340, y 70-865 -->
-<div aria-hidden="true" style="position: relative; margin: 20px -20px 0; height: 414px; overflow: hidden; pointer-events: none;">
+<div aria-hidden="true" style="position: relative; left: 50%; width: 390px; margin: 20px 0 0 -195px; mix-blend-mode: multiply; height: 414px; overflow: hidden; pointer-events: none;">
 <div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; transform: translate(-317px, -36px) scale(0.52);">
-<dc-import name="Hero-Laptop" hint-size="1440px,900px"></dc-import>
+<dc-import name="Hero-Laptop" bare="1" hint-size="1440px,900px"></dc-import>
 </div>
 </div>
 </section>
@@ -177,7 +184,7 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 <!-- faq -->
 <section id="faq" style="padding: 8px 20px 72px;">
 <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">Česta pitanja</h2>
-<img src="./assets/a7f39741ad2bdc6f2826f6c279c66d1c.png" alt="Oblačić sa znakom pitanja, oblačić sa odgovorom i sat" style="display: block; width: 190px; height: 227px; object-fit: contain; margin: 0 auto 16px;">
+<img src="./assets/a7f39741ad2bdc6f2826f6c279c66d1c.webp" alt="Oblačić sa znakom pitanja, oblačić sa odgovorom i sat" style="display: block; width: 190px; height: 227px; object-fit: contain; margin: 0 auto 16px;">
 <div style="border-top: 1px solid rgba(90,15,30,0.14);">
 <details class="fq"><summary>Koliko traje izrada sajta?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><p>Oko 14 dana od dogovora. Rok važi ako fotografije i podaci stignu u prvih nekoliko dana.</p></details>
 <details class="fq"><summary>Koliko košta sajt?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><p>Zavisi od broja strana i funkcija. Posle besplatnog poziva dobijate tačnu ponudu, bez obaveze.</p></details>
@@ -201,7 +208,7 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 <h2 class="h2">Hajde da <em style="color: #8E2A3A;">pričamo</em></h2>
 <p class="lead" style="color: #4A3337;">Izaberite temu, a mejl se otvori sa već upisanim naslovom. Ili samo pozovite.</p>
 <div style="position: relative; margin-top: 64px; border-radius: 24px; background: #F7F0EE; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 0 1px rgba(90,15,30,0.07), 0 30px 70px -40px rgba(58,9,19,0.45);">
-<img src="./assets/974d1bdfde43a25049b65da0f6e9aa20.png" alt="" aria-hidden="true" style="position: absolute; z-index: 2; right: -6px; top: -84px; width: 118px; height: 121px; object-fit: contain; pointer-events: none;">
+<img src="./assets/974d1bdfde43a25049b65da0f6e9aa20.webp" alt="" aria-hidden="true" style="position: absolute; z-index: 2; right: -6px; top: -84px; width: 118px; height: 121px; object-fit: contain; pointer-events: none;">
 <div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub" style="margin: 0;">Zdravo, ja sam Dragan. Pravim sajtove i reklame za firme.</p></div>
 <div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub" style="margin: 0;">Šta vam treba?</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-left: 46px;">
@@ -230,12 +237,13 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 <div class="fc" style="grid-column: 1 / -1;"><p class="fh">Kontakt</p><ul><li><a href="mailto:zecdragan0207@gmail.com">zecdragan0207@gmail.com</a></li><li><a href="tel:+381631357785">063 135 7785</a></li></ul></div>
 </div>
 <div style="position: relative; margin-top: 150px;">
-<img src="./assets/7a7005b4b16a40b9a515eeb19662a8c0.png" alt="Porcelanski zec sa bordo šarama u skoku" style="position: absolute; right: -6px; bottom: 96px; width: 210px; height: 145px; object-fit: contain; transform: rotate(-24deg) scaleX(-1); pointer-events: none;">
+<img src="./assets/7a7005b4b16a40b9a515eeb19662a8c0.webp" alt="Porcelanski zec sa bordo šarama u skoku" style="position: absolute; right: -6px; bottom: 96px; width: 210px; height: 145px; object-fit: contain; transform: rotate(-24deg) scaleX(-1); pointer-events: none;">
 <p aria-label="Zec" style="margin: 0; font-weight: 500; font-size: 148px; line-height: 0.8; letter-spacing: -0.015em;">zec<span style="color: #8E2A3A;">.</span></p>
 </div>
 <div style="margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px;">
 
 <a href="#top" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none;">Na vrh<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
+<a href="privatnost.html" style="display: inline-flex; align-items: center; min-height: 48px; text-decoration: none;">Privatnost</a>
 <span style="color: #6B5357;">© 2026 Zec</span>
 </div>
 </footer>

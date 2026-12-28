@@ -21,16 +21,16 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 .clb:focus-visible,.pvx:focus-visible{outline:2px solid #D98A93;outline-offset:3px}
 </style>
 </helmet>
-<section style="position: relative; width: 1440px; height: 1000px; overflow: hidden; background: #F7F0EE; color: #12070A; font-family: 'Inter Tight', system-ui, sans-serif;">
+<section style="position: relative; width: 100%; max-width: 1440px; height: 1000px; overflow: hidden; background: #F7F0EE; color: #12070A; font-family: 'Inter Tight', system-ui, sans-serif;">
 
 <div style="position: relative; z-index: 2; padding: 104px 56px 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;">
-<h2 style="margin: 0; font-weight: 300; font-size: 92px; line-height: 0.98; letter-spacing: -0.04em;">Izabrani <em style="color: #8E2A3A;">radovi</em></h2>
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(60px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.04em;">Izabrani <em style="color: #8E2A3A;">radovi</em></h2>
 <p style="margin: 0; font-size: 21px; line-height: 1.5; color: #6B5357; max-width: 36ch;">Pređite mišem preko projekta da ga zaustavite, kliknite da pogledate sajt.</p>
 </div>
 
 <div onMouseLeave="{{ release }}" style="position: absolute; left: 0; right: 0; top: 330px; height: 520px; perspective: 1168.09px; perspective-origin: 50% 39%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);">
 <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="5">
-<div aria-hidden="true" onMouseEnter="{{ tile.hold }}" onClick="{{ tile.open }}" style="position: absolute; left: 363px; top: 50px; width: 714px; height: 300px; cursor: pointer; transform-style: preserve-3d; transform: {{ tile.transform }}; visibility: {{ tile.visibility }};">
+<div aria-hidden="true" onMouseEnter="{{ tile.hold }}" onClick="{{ tile.open }}" style="position: absolute; left: calc(50% - 357px); top: 50px; width: 714px; height: 300px; cursor: pointer; transform-style: preserve-3d; transform: {{ tile.transform }}; visibility: {{ tile.visibility }};">
 <sc-for list="{{ tile.slices }}" as="s" hint-placeholder-count="16">
 <div style="position: absolute; top: 0; left: {{ s.left }}; width: {{ s.width }}; height: 300px; overflow: hidden; background: #F2E9E6; border-radius: {{ s.radius }}; transform: {{ s.transform }};">
 <img src="{{ tile.img }}" alt="" draggable="false" style="position: absolute; top: 0; left: {{ s.imgLeft }}; width: 714px; height: 300px; max-width: none; object-fit: cover; object-position: center;">
@@ -53,7 +53,7 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 
 <sc-if value="{{ previewOpen }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="Pregled sajta {{ preview.name }}" onClick="{{ close }}" style="position: absolute; inset: 0; z-index: 10; background: rgba(255,252,251,0.95); display: flex; align-items: center; justify-content: center; padding: 40px;">
-<div onClick="{{ stop }}" style="width: 1100px; border-radius: 12px; background: #F2E9E6; box-shadow: 0 40px 120px rgba(90,15,30,0.21); overflow: hidden;">
+<div onClick="{{ stop }}" style="width: 100%; max-width: 1100px; border-radius: 12px; background: #F2E9E6; box-shadow: 0 40px 120px rgba(90,15,30,0.21); overflow: hidden;">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 24px 24px 20px 28px;">
 <div><h3 style="margin: 0; font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -0.035em;">{{ preview.name }}</h3><p style="margin: 8px 0 0; font-size: 16px; color: #6B5357;">{{ preview.type }} · <span style="color: #8E2A3A;">{{ preview.status }}</span></p></div>
 <div style="display: flex; align-items: center; gap: 12px;">
