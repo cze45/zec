@@ -2,9 +2,11 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net/npm/gsap@3.13.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dragan Zec | Sajtovi i reklame za firme</title>
-<meta name="description" content="Pravim sajtove i reklame za firme, od prve skice do objave. Sajt je online za oko 14 dana. Zakažite besplatan poziv.">
+<meta name="description" content="Pravim sajtove i reklame za firme, od prve skice do objave. Prvi korak je besplatan. Zakažite besplatan poziv.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://cze45.github.io/zec/">
 <script>addEventListener('scroll',function(){var c=document.documentElement.classList;c.toggle('scrolled',scrollY>8);c.toggle('past-hero',scrollY>innerHeight*0.6)},{passive:true})</script>
@@ -12,13 +14,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dragan Zec","url":"https://cze45.github.io/zec/","jobTitle":"Izrada sajtova i reklama","telephone":"+381631357785"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dragan Zec | Sajtovi i reklame za firme">
-<meta property="og:description" content="Pravim sajtove i reklame za firme, od prve skice do objave. Sajt je online za oko 14 dana. Zakažite besplatan poziv.">
+<meta property="og:description" content="Pravim sajtove i reklame za firme, od prve skice do objave. Prvi korak je besplatan. Zakažite besplatan poziv.">
 <meta property="og:url" content="https://cze45.github.io/zec/">
 <meta property="og:image" content="https://cze45.github.io/zec/og.jpg">
 <script>if(!matchMedia('(max-width:1024px)').matches)location.replace('./'+location.hash)</script>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
+<script async src="animacije.js"></script>
 </head>
 <body>
 <x-dc>
@@ -38,6 +41,24 @@ em{font-family:'Inter Tight',system-ui,sans-serif;font-style:normal;font-weight:
 .ib{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(90,15,30,.06);color:#12070A}
 section[id]{scroll-margin-top:68px}
 .zh .cta{visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}.past-hero .zh .cta{visibility:visible;opacity:1}.scrolled .zh{box-shadow:0 1px 0 rgba(90,15,30,.12)}
+.of{padding:22px;border-radius:24px;background:#F7F0EE;color:#12070A}
+.of h3{margin:0;font-weight:500;font-size:22px;line-height:1.2}.of p{margin:8px 0 14px;font-size:16px;line-height:1.45;color:#4A3337}
+.of a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;background:#5A0F1E;color:#FBF5F3;font-weight:500;text-decoration:none}
+.w2{flex:none;width:300px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.shot2{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#EFE6E3;color:#6B5357;font-size:14px;text-align:center;box-shadow:0 0 0 1px rgba(90,15,30,.1)}
+.shot2 img{width:100%;height:100%;object-fit:contain;display:block}
+.meta2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px}.meta2 b{font-weight:500}.meta2 span{color:#8E2A3A;font-size:14px}
+.typ2{margin:-6px 0 0;font-size:14px;color:#6B5357}
+.more{display:inline-flex;align-items:center;min-height:48px;font-size:15px;font-weight:500;color:#5A0F1E;text-decoration:none}
+.uc{flex:none;width:300px;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#FFFFFF;box-shadow:0 0 0 1px rgba(90,15,30,.08)}
+.up{aspect-ratio:1}.up img{width:100%;height:100%;object-fit:contain;display:block}
+.ub{padding:4px 22px 24px}.ub .k{margin:0;font-size:14px;color:#8E2A3A}.ub h3{margin:4px 0 0;font-weight:500;font-size:22px;line-height:1.2}.ub p{margin:8px 0 0;font-size:16px;line-height:1.45;color:#6B5357}
+.dot{height:8px;border-radius:999px;transition:width .25s,background .25s}
+.cmp{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px}
+.ch{display:flex;align-items:flex-start;padding:18px 14px 8px;border-radius:24px 24px 0 0;font-size:14px;font-weight:600;line-height:1.3}
+.cn,.cy{display:flex;flex-direction:column;gap:8px;padding:14px;font-size:15px;line-height:1.35}
+.cn{background:#EFE6E3;color:#6B5357}.cy{background:#5A0F1E;color:#FBF5F3;font-weight:500}
+.cmp>:nth-last-child(-n+2){border-radius:0 0 24px 24px;padding-bottom:22px}
 /* radovi: swipe strip */
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
@@ -84,13 +105,18 @@ section[id]{scroll-margin-top:68px}
 .fh{margin:0;font-size:15px;font-weight:500;color:#12070A}
 .fc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .fc a{display:flex;align-items:center;min-height:36px;font-size:16px;color:#8C7479;text-decoration:none}
+.btn,.ghost,.of a{transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .2s ease}
+.btn:active,.ghost:active,.of a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover,.of a:hover{box-shadow:0 14px 30px -16px rgba(58,9,19,.6);transform:translateY(-2px)}}
+.fq[open]>p{animation:fq .2s cubic-bezier(.23,1,.32,1)}@keyframes fq{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.btn,.ghost,.of a{transition:none}.btn:active,.ghost:active,.of a:active,.btn:hover,.of a:hover{transform:none}.fq[open]>p{animation:none}}
 </style>
 </helmet>
 <div style="position: relative; width: 100%; overflow: clip; background: #F7F0EE; color: #12070A; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 17px; line-height: 1.55;">
 
 <!-- header -->
 <div id="top"></div>
-<header class="zh" style="position: sticky; top: 0; z-index: 5; height: 68px; padding: 0 12px 0 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(247,240,238,.96);">
+<header class="zh" style="position: sticky; top: 0; z-index: 5; height: 68px; padding: 0 12px 0 20px; display: flex; align-items: center; justify-content: space-between; background: #F7F0EE;">
 <a href="#top" style="font-size: 24px; font-weight: 500; letter-spacing: -0.04em; text-decoration: none;">zec<span style="color: #8E2A3A;">.</span></a>
 <div style="display: flex; align-items: center; gap: 8px;">
 <a class="cta" href="#kontakt" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #5A0F1E; color: #FBF5F3; font-size: 15px; font-weight: 500; text-decoration: none;">Zakaži poziv</a>
@@ -122,14 +148,14 @@ section[id]{scroll-margin-top:68px}
 <section style="position: relative; padding: 36px 20px 0;">
 <div aria-hidden="true" style="position: absolute; right: -160px; top: 300px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(217,138,147,.28), rgba(217,138,147,0));"></div>
 <p style="position: relative; margin: 0 0 18px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #5A0F1E;"><span style="width: 24px; height: 2px; background: #8E2A3A;"></span>Sajtovi · Reklame · UI/UX</p>
-<h1 style="position: relative; margin: 0; font-weight: 300; font-size: 58px; line-height: 0.95; letter-spacing: -0.045em;">Sajtovi koji<br><em style="color: #8E2A3A;">donose</em> upite</h1>
-<p style="position: relative; margin: 20px 0 0; font-size: 17px; line-height: 1.5; color: #4A3337;">Pravim sajtove i reklame za firme, sam, od prve skice do objave. Sajt je online za oko 14 dana.</p>
+<h1 style="position: relative; margin: 0; font-weight: 300; font-size: 52px; line-height: 0.98; letter-spacing: -0.045em;">Kad vas neko potraži, <em style="color: #8E2A3A;">šta nađe?</em></h1>
+<p style="position: relative; margin: 20px 0 0; font-size: 17px; line-height: 1.5; color: #4A3337;">Pravim sajtove i reklame za firme, od prve skice do objave. Prvi korak je besplatan.</p>
 <div style="position: relative; max-width: 480px; margin-top: 26px; display: flex; flex-direction: column; gap: 10px;">
 <a class="btn" href="#kontakt">Zakaži besplatan poziv <span aria-hidden="true">→</span></a>
 <a class="ghost" href="#usluge">Pogledaj usluge</a>
 </div>
 <!-- the desktop hero's laptop and phone, scaled down: crop x 630-1340, y 70-865 -->
-<div aria-hidden="true" style="position: relative; left: 50%; width: 390px; margin: 20px 0 0 -195px; mix-blend-mode: multiply; height: 414px; overflow: hidden; pointer-events: none;">
+<div aria-hidden="true" style="position: relative; left: 50%; width: 390px; margin: 20px 0 0 -195px; height: 414px; overflow: hidden; pointer-events: none;">
 <div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; transform: translate(-317px, -36px) scale(0.52);">
 <dc-import name="Hero-Laptop" bare="1" hint-size="1440px,900px"></dc-import>
 </div>
@@ -140,44 +166,49 @@ section[id]{scroll-margin-top:68px}
 <section id="radovi" style="padding: 72px 0 0;">
 <div style="padding: 0 20px;">
 <h2 class="h2">Izabrani <em style="color: #8E2A3A;">radovi</em></h2>
-<p class="lead">Prevucite prstom za sledeći projekat.</p>
+<p class="lead">Prevucite za sledeći projekat.</p>
 </div>
-<div class="strip" style="margin-top: 28px;">
-<article class="wk"><a class="shot" href="https://trgoimpexw.rs" target="_blank" rel="noopener" style="display: block;"><img src="./assets/c2abfb0dcc8984e1687f38e62ee6d851.jpg" alt="Početna strana sajta Trgoimpex W"><span style="position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: rgba(255,252,251,.95); font-size: 14px; font-weight: 600; color: #12070A;">trgoimpexw.rs<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E2A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg></span></a><div class="meta"><b>Trgoimpex W</b><span>Online</span></div><p class="typ">Građevina, Novi Sad</p><a href="trgoimpex.html" style="display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 500; color: #5A0F1E;">O projektu →</a></article>
-<article class="wk"><div class="shot"><img src="./assets/65aebf8116cd02fd8dea95cf33da66c8.jpg" alt="Početna strana sajta fotografa Luke Vučića"></div><div class="meta"><b>Luka Vučić</b><span>Uskoro online</span></div><p class="typ">Fotograf i videograf</p></article>
-<article class="wk"><div class="shot"><img src="./assets/6c2f5e846838a76b9186d2d93167ee71.jpg" alt="Koncept sajta za građevinsku firmu"></div><div class="meta"><b>Građevinska firma</b><span>Koncept</span></div><p class="typ">Koncept početne strane</p></article>
-<article class="wk"><div class="shot"><img src="./assets/be59bb49231feb044e6d0259fb8a4c8c.jpg" alt="Koncept sajta za elektroinstalacije"></div><div class="meta"><b>Elektroinstalacije</b><span>Koncept</span></div><p class="typ">Koncept početne strane</p></article>
-<article class="wk"><div class="shot"><img src="./assets/153086e24567adef792ec13692242ee0.jpg" alt="Koncept sajta za industrijsku opremu"></div><div class="meta"><b>Industrijska oprema</b><span>Koncept</span></div><p class="typ">Koncept početne strane</p></article>
+<div class="strip" style="margin-top: 28px;" onScroll="{{ onRadovi }}">
+<article class="w2"><a class="shot2" href="https://trgoimpexw.rs" target="_blank" rel="noopener"><img src="./assets/trgo-laptop.jpg" alt="Prvi ekran sajta Trgoimpex W"></a><div class="meta2"><b>Trgoimpex W</b><span>Online</span></div><p class="typ2">Građevina, Novi Sad</p><a class="more" href="trgoimpex.html">O projektu →</a></article>
+<article class="w2"><a class="shot2" href="https://www.naucidizajn.com/zaradi-sa-claude-2027-ceo-plan-a" target="_blank" rel="noopener"><img src="./assets/webinar-laptop.jpg" alt="Prvi ekran stranice za webinar"></a><div class="meta2"><b>Nauči Dizajn</b><span>Online</span></div><p class="typ2">Stranica za prijavu na webinar</p><a class="more" href="webinar.html">O projektu →</a></article>
+<article class="w2"><a class="shot2" href="https://www.drlicinavet.rs/" target="_blank" rel="noopener"><img src="./assets/licina-laptop.jpg" alt="Prvi ekran sajta Dr Ličina Vet"></a><div class="meta2"><b>Dr Ličina Vet</b><span>Online</span></div><p class="typ2">Veterinarska ambulanta, Novi Sad</p><a class="more" href="licina-vet.html">O projektu →</a></article>
 </div>
+<div aria-hidden="true" style="margin-top: 6px; display: flex; justify-content: center; gap: 6px;"><span class="dot" style="{{ r0 }}"></span><span class="dot" style="{{ r1 }}"></span><span class="dot" style="{{ r2 }}"></span></div>
+</section>
+
+<section id="ponuda" style="margin-top: 72px; padding: 64px 20px; background: #5A0F1E; color: #FBF5F3;">
+<h2 class="h2">Prvi korak je <em style="color: #D98A93;">besplatan</em></h2>
+<p class="lead" style="color: #F2DDE0;">Izaberite šta vam sada treba. Ovaj korak ne plaćate.</p>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px;"><article class="of"><h3>Nacrt sajta</h3><p>Nemate sajt? Nacrtam kako bi izgledao vaš.</p><a href="#kontakt" onClick="{{ po0 }}">Tražim nacrt <span aria-hidden="true">→</span></a></article><article class="of"><h3>Provera sajta</h3><p>Imate sajt? Pogledam ga i kažem šta bih popravio.</p><a href="#kontakt" onClick="{{ po1 }}">Tražim proveru <span aria-hidden="true">→</span></a></article><article class="of"><h3>3 statične reklame</h3><p>Želite reklame? Prve tri pravim besplatno, u vašim bojama.</p><a href="#kontakt" onClick="{{ po2 }}">Tražim reklame <span aria-hidden="true">→</span></a></article></div>
 </section>
 
 <!-- usluge -->
-<section id="usluge" style="margin-top: 72px; padding: 64px 20px; background: #F2E9E6;">
-<h2 class="h2">Šta <em style="color: #8E2A3A;">radim</em></h2>
-<p class="lead">Od prve skice do objave. Jedna osoba, bez posrednika.</p>
-<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px;">
-<article class="sv"><div class="pic"><img src="./assets/0f8a7ea45f12500475dec3b56ebc52f9.jpg" alt="Sajt koji se pojavljuje prvi u pretrazi"></div><div><p class="k">Sajtovi</p><h3>Novi sajt od nule</h3><p>Objašnjava šta radite za pet sekundi i vodi do poziva ili upita.</p></div></article>
-<article class="sv"><div class="pic"><img src="./assets/9a71f5a2e77f12a1d31915d2da04ae25.jpg" alt="Stari raspored pretvoren u novi, uredan sajt"></div><div><p class="k">Redizajn</p><h3>Redizajn sajta koji već imate</h3><p>Zadržavam ono što radi, a ostalo pravim iznova.</p></div></article>
-<article class="sv"><div class="pic"><img src="./assets/9fbdef4a78442c2a917bb831a361fb5f.jpg" alt="Ekran aplikacije sa dugmićima i karticama"></div><div><p class="k">Dizajn</p><h3>UI/UX dizajn</h3><p>Tok i ekrani koje korisnik razume bez uputstva.</p></div></article>
-<article class="sv"><div class="pic"><img src="./assets/09ee48ba003e8cf8ebf4f7d457f7be23.jpg" alt="Grafikoni rasta i dugme za poziv na akciju"></div><div><p class="k">Reklame</p><h3>Statične reklame</h3><p>Post i story u bojama vašeg brenda. Prva 3 primerka su besplatna.</p></div></article>
-<article class="sv"><div class="pic"><img src="./assets/ffb3a4e2beadd19095b00fb66b729ca6.jpg" alt="List sa naslovom Reči koje prodaju i olovka"></div><div><p class="k">Tekst</p><h3>Tekst koji prodaje</h3><p>Kratko i jasno, da posetilac odmah zna šta nudite.</p></div></article>
-<article class="sv"><div class="pic"><img src="./assets/0a530964e62e79706ec9d55a9655c779.jpg" alt="Sajt sa kvačicom, ključ i kalendar"></div><div><p class="k">Podrška</p><h3>Održavanje sajta</h3><p>Svakog meseca proverim sajt i ubacim izmene koje pošaljete.</p></div></article>
+<section id="usluge" style="margin-top: 72px; padding: 64px 0; background: #F2E9E6;">
+<div style="padding: 0 20px;">
+<h2 class="h2">Šta mogu da <em style="color: #8E2A3A;">uradim za vas</em></h2>
+<p class="lead">Od prve skice do objave.</p>
 </div>
+<div class="strip" style="margin-top: 28px;" onScroll="{{ onUsluge }}">
+<article class="uc" style="background: #fafafa;"><div class="up"><img src="./assets/0f8a7ea45f12500475dec3b56ebc52f9.jpg" alt="Novi sajt od nule"></div><div class="ub"><p class="k">Sajtovi</p><h3>Novi sajt od nule</h3><p>Objašnjava šta radite za pet sekundi i vodi do poziva ili upita.</p></div></article>
+<article class="uc" style="background: #f8f8f8;"><div class="up"><img src="./assets/9a71f5a2e77f12a1d31915d2da04ae25.jpg" alt="Redizajn sajta koji već imate"></div><div class="ub"><p class="k">Redizajn</p><h3>Redizajn sajta koji već imate</h3><p>Zadržavam ono što radi, a ostalo pravim iznova.</p></div></article>
+<article class="uc" style="background: #fefefe;"><div class="up"><img src="./assets/9fbdef4a78442c2a917bb831a361fb5f.jpg" alt="UI/UX dizajn"></div><div class="ub"><p class="k">Dizajn</p><h3>UI/UX dizajn</h3><p>Tok i ekrani koje korisnik razume bez uputstva.</p></div></article>
+<article class="uc" style="background: #f7f7f7;"><div class="up"><img src="./assets/09ee48ba003e8cf8ebf4f7d457f7be23.jpg" alt="Statične reklame"></div><div class="ub"><p class="k">Reklame</p><h3>Statične reklame</h3><p>Post i story u bojama vašeg brenda. Prva 3 primerka su besplatna.</p></div></article>
+<article class="uc" style="background: #ffffff;"><div class="up"><img src="./assets/ffb3a4e2beadd19095b00fb66b729ca6.jpg" alt="Tekst koji prodaje"></div><div class="ub"><p class="k">Tekst</p><h3>Tekst koji prodaje</h3><p>Kratko i jasno, da posetilac odmah zna šta nudite.</p></div></article>
+<article class="uc" style="background: #f4f4f4;"><div class="up"><img src="./assets/0a530964e62e79706ec9d55a9655c779.jpg" alt="Održavanje sajta"></div><div class="ub"><p class="k">Podrška</p><h3>Održavanje sajta</h3><p>Svakog meseca proverim sajt i ubacim izmene koje pošaljete.</p></div></article>
+</div>
+<div aria-hidden="true" style="margin-top: 14px; display: flex; justify-content: center; gap: 6px;"><span class="dot" style="{{ d0 }}"></span><span class="dot" style="{{ d1 }}"></span><span class="dot" style="{{ d2 }}"></span><span class="dot" style="{{ d3 }}"></span><span class="dot" style="{{ d4 }}"></span><span class="dot" style="{{ d5 }}"></span></div>
 </section>
 
 <!-- zasto sajt -->
-<section id="sta-dobijate" style="padding: 72px 20px;">
-<h2 class="h2">Zašto vam treba <em style="color: #8E2A3A;">sajt</em></h2>
-<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px;">
-<span class="tag" style="background: rgba(90,15,30,0.06); color: #6B5357;">× Samo profil na mrežama</span>
-<span class="tag" style="background: #D98A93; color: #3A0913;">✓ Sa vašim sajtom</span>
-</div>
-<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px;">
-<div class="pair"><div class="no"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg>Odgovarate na poruke kad stignete</div><div class="yes"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><b>Radi i u nedelju u ponoć</b>Ljudi vide usluge i kontakt i kad ne možete da se javite</span></div></div>
-<div class="pair"><div class="no"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg>Profil izgleda kao i svaki drugi</div><div class="yes"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><b>Firma koja izgleda ozbiljno</b>Podaci o firmi, usluge i radovi stoje na jednom mestu</span></div></div>
-<div class="pair"><div class="no"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg>Na Google-u vas teško nađu</div><div class="yes"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><b>Google pretraga</b>Pojavljujete se kad neko traži vašu uslugu u svom gradu</span></div></div>
-<div class="pair"><div class="no"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg>Mreža može da ugasi profil preko noći</div><div class="yes"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><b>Vaš sajt, vaša pravila</b>Sajt i upiti koji stižu ostaju vaši</span></div></div>
-<div class="pair"><div class="no"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg>Ista pitanja stižu u inbox svaki dan</div><div class="yes"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><b>Znate ko vas posećuje</b>Statistika poseta i odgovori na česta pitanja</span></div></div>
+<section id="sta-dobijate" style="padding: 72px 16px;">
+<h2 class="h2">Profil ili <em style="color: #8E2A3A;">sajt?</em></h2>
+<div class="cmp">
+<div class="ch" style="background: #EFE6E3; color: #6B5357;">Samo profil na mrežama</div><div class="ch" style="background: #5A0F1E; color: #FBF5F3;">Sa vašim sajtom</div>
+<div class="cn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg><span>Na poruke odgovarate kad stignete</span></div><div class="cy"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Usluge i broj stoje i u nedelju u ponoć</span></div>
+<div class="cn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg><span>Profil liči na sve druge</span></div><div class="cy"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Radovi i usluge na jednom mestu</span></div>
+<div class="cn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg><span>Na Google-u vas teško nađu</span></div><div class="cy"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Google ima šta da pokaže</span></div>
+<div class="cn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg><span>Mreža može da ugasi profil</span></div><div class="cy"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Sajt ostaje vaš</span></div>
+<div class="cn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(90,15,30,0.08)"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#A8949A" stroke-width="2" stroke-linecap="round"></path></svg><span>Ista pitanja svaki dan</span></div><div class="cy"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D98A93"></circle><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="#3A0913" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Odgovori već stoje na sajtu</span></div>
 </div>
 </section>
 
@@ -186,7 +217,7 @@ section[id]{scroll-margin-top:68px}
 <h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">Česta pitanja</h2>
 <img src="./assets/a7f39741ad2bdc6f2826f6c279c66d1c.webp" alt="Oblačić sa znakom pitanja, oblačić sa odgovorom i sat" style="display: block; width: 190px; height: 227px; object-fit: contain; margin: 0 auto 16px;">
 <div style="border-top: 1px solid rgba(90,15,30,0.14);">
-<details class="fq"><summary>Koliko traje izrada sajta?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><p>Oko 14 dana od dogovora. Rok važi ako fotografije i podaci stignu u prvih nekoliko dana.</p></details>
+<details class="fq"><summary>Koliko traje izrada sajta?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><p>Zavisi od obima posla. Rok dogovorimo pre nego što počnem, a brže ide kad fotografije i podaci stignu odmah.</p></details>
 <details class="fq"><summary>Koliko košta sajt?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><p>Zavisi od broja strana i funkcija. Posle besplatnog poziva dobijate tačnu ponudu, bez obaveze.</p></details>
 <details class="fq"><summary>Šta mi treba da počnemo?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><p>Logo ako ga imate, fotografije i osnovni podaci o firmi. Tekst mogu da napišem ja.</p></details>
 <details class="fq"><summary>Šta su 3 besplatna primerka?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><p>Pre nego što naručite reklame, napravim tri primera za vaš brend. Tako vidite pravac pre plaćanja.</p></details>
@@ -206,25 +237,9 @@ section[id]{scroll-margin-top:68px}
 <!-- kontakt -->
 <section id="kontakt" style="padding: 72px 20px; background: #EFE2DE;">
 <h2 class="h2">Hajde da <em style="color: #8E2A3A;">pričamo</em></h2>
-<p class="lead" style="color: #4A3337;">Izaberite temu, a mejl se otvori sa već upisanim naslovom. Ili samo pozovite.</p>
-<div style="position: relative; margin-top: 64px; border-radius: 24px; background: #F7F0EE; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 0 1px rgba(90,15,30,0.07), 0 30px 70px -40px rgba(58,9,19,0.45);">
-<img src="./assets/974d1bdfde43a25049b65da0f6e9aa20.webp" alt="" aria-hidden="true" style="position: absolute; z-index: 2; right: -6px; top: -84px; width: 118px; height: 121px; object-fit: contain; pointer-events: none;">
-<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub" style="margin: 0;">Zdravo, ja sam Dragan. Pravim sajtove i reklame za firme.</p></div>
-<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub" style="margin: 0;">Šta vam treba?</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-left: 46px;">
-<button type="button" class="qr" onClick="{{ p0 }}" aria-pressed="{{ on0 }}" style="background: {{ bg0 }}; color: {{ fg0 }};">Novi sajt</button>
-<button type="button" class="qr" onClick="{{ p1 }}" aria-pressed="{{ on1 }}" style="background: {{ bg1 }}; color: {{ fg1 }};">Redizajn sajta</button>
-<button type="button" class="qr" onClick="{{ p2 }}" aria-pressed="{{ on2 }}" style="background: {{ bg2 }}; color: {{ fg2 }};">Statične reklame</button>
-<button type="button" class="qr" onClick="{{ p3 }}" aria-pressed="{{ on3 }}" style="background: {{ bg3 }}; color: {{ fg3 }};">Nešto drugo</button>
-</div>
-<sc-if value="{{ picked }}" hint-placeholder-val="{{ false }}">
-<div class="msg me"><p class="bub" style="margin: 0;">{{ topic }}</p></div>
-<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub" style="margin: 0;">Odlično. Pošaljite par reči o firmi i javljam se istog dana.</p></div>
-<div style="display: flex; gap: 8px;"><a class="act" href="{{ mail }}" style="background: #5A0F1E; color: #FBF5F3;">Otvori mejl</a><a class="act" href="tel:+381631357785" style="box-shadow: inset 0 0 0 1.5px #5A0F1E; color: #5A0F1E;">Pozovi</a></div>
-</sc-if>
-<p style="margin: 0 0 0 46px; font-size: 13px; color: #8C7479;">Odgovaram istog dana</p>
-</div>
-<div style="margin-top: 32px; display: flex; flex-direction: column; gap: 4px; font-weight: 300; font-size: 23px; letter-spacing: -0.02em;"><a href="mailto:zecdragan0207@gmail.com" style="padding: 6px 0; text-decoration: none;">zecdragan0207@gmail.com</a><a href="tel:+381631357785" style="padding: 6px 0; text-decoration: none;">063 135 7785</a></div>
+<p class="lead" style="color: #4A3337;">Napišite šta vam treba i ostavite broj. Zvaću vas.</p>
+<div style="margin-top: 72px;"><dc-import name="Kontakt-Koraci" hint-size="100%,330px"></dc-import></div>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 4px; font-weight: 300; font-size: 23px; letter-spacing: -0.02em;"><a href="tel:+381631357785" style="padding: 8px 0; text-decoration: none;">063 135 7785</a></div>
 </section>
 
 <!-- footer -->
@@ -254,28 +269,23 @@ section[id]{scroll-margin-top:68px}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { menu: false, pick: -1 };
+this.state = { menu: false, u: 0 };
 }
 renderVals() {
-const T = ['Novi sajt', 'Redizajn sajta', 'Statične reklame', 'Nešto drugo'];
-const p = this.state.pick;
 const v = {
 menuOpen: this.state.menu,
 menuAria: this.state.menu ? 'true' : 'false',
 openMenu: () => this.setState({ menu: true }),
 closeMenu: () => this.setState({ menu: false }),
-picked: p >= 0,
-topic: p >= 0 ? T[p] : '',
-mail: 'mailto:zecdragan0207@gmail.com?subject=' + encodeURIComponent('Upit sa sajta: ' + (p >= 0 ? T[p] : ''))
 };
-for (let i = 0; i < T.length; i++) {
-const on = p === i;
-v['p' + i] = () => this.setState({ pick: i });
-v['on' + i] = on ? 'true' : 'false';
-v['bg' + i] = on ? '#5A0F1E' : '#FFFFFF';
-v['fg' + i] = on ? '#FBF5F3' : '#5A0F1E';
-}
-return v;
+const u = this.state.u || 0;
+const extra = { onUsluge: (e) => { const i = Math.min(5, Math.max(0, Math.round(e.currentTarget.scrollLeft / 312))); if (i !== this.state.u) this.setState({ u: i }); } };
+for (let i = 0; i < 6; i++) extra['d' + i] = 'width:' + (i === u ? 22 : 8) + 'px;background:' + (i === u ? '#5A0F1E' : 'rgba(90,15,30,.22)');
+const r = this.state.r || 0;
+extra.onRadovi = (e) => { const el = e.currentTarget; const i = el.scrollLeft >= el.scrollWidth - el.clientWidth - 4 ? 2 : Math.min(2, Math.round(el.scrollLeft / 312)); if (i !== this.state.r) this.setState({ r: i }); };
+for (let i = 0; i < 3; i++) extra['r' + i] = 'width:' + (i === r ? 22 : 8) + 'px;background:' + (i === r ? '#5A0F1E' : 'rgba(90,15,30,.22)');
+for (let i = 0; i < 3; i++) extra['po' + i] = () => window.dispatchEvent(new CustomEvent('zec-tema', { detail: i }));
+return Object.assign(v, extra);
 }
 }
 </script>

@@ -98,17 +98,17 @@ class Component extends DCLogic {
   componentWillUnmount() { cancelAnimationFrame(this.raf); }
   renderVals() {
     // geometry for a 1440px row: tile 714x300 (the screenshots' own 2.38:1), 50deg curve, radius 730.05px
-    const H = 300, ASPECT = 2.38, SLICES = 16, R = 730.05, UNIT = 23.5444, SWEEP = 143.0325, PITCH = 57.213, LIMIT = 78.0179;
+    const H = 300, ASPECT = 2.38, SLICES = 16, R = 730.05, UNIT = 23.5444, PITCH = 57.213, LIMIT = 78.0179;
     const share = ASPECT / SLICES;
     const u = (n) => (n * H).toFixed(3) + 'px';
     const turn = (d) => 'translateZ(' + R + 'px) rotateY(' + d.toFixed(4) + 'deg) translateZ(-' + R + 'px)';
     const data = [
       { name: 'Trgoimpex W', type: 'Građevina, Novi Sad', status: 'Online', url: 'https://trgoimpexw.rs', site: 'trgoimpexw.rs', live: true, study: 'trgoimpex.html', img: './assets/c2abfb0dcc8984e1687f38e62ee6d851.jpg', alt: 'Početna strana sajta Trgoimpex W' },
-      { name: 'Luka Vučić', type: 'Fotograf i videograf', status: 'Uskoro online', img: './assets/65aebf8116cd02fd8dea95cf33da66c8.jpg', alt: 'Početna strana sajta fotografa Luke Vučića' },
-      { name: 'Građevinska firma', type: 'Koncept početne strane', status: 'Koncept', img: './assets/6c2f5e846838a76b9186d2d93167ee71.jpg', alt: 'Koncept sajta za građevinsku firmu' },
-      { name: 'Elektroinstalacije', type: 'Koncept početne strane', status: 'Koncept', img: './assets/be59bb49231feb044e6d0259fb8a4c8c.jpg', alt: 'Koncept sajta za elektroinstalacije' },
-      { name: 'Industrijska oprema', type: 'Koncept početne strane', status: 'Koncept', img: './assets/153086e24567adef792ec13692242ee0.jpg', alt: 'Koncept sajta za industrijsku opremu' }
+      { name: 'Nauči Dizajn', type: 'Stranica za prijavu na webinar', status: 'Online', url: 'https://www.naucidizajn.com/zaradi-sa-claude-2027-ceo-plan-a', site: 'naucidizajn.com', live: true, study: 'webinar.html', img: './assets/webinar-red.jpg', alt: 'Prvi ekran stranice za webinar Nauči Dizajna' },
+      { name: 'Dr Ličina Vet', type: 'Veterinarska ambulanta, Novi Sad', status: 'Online', url: 'https://www.drlicinavet.rs/', site: 'drlicinavet.rs', live: true, study: 'licina-vet.html', img: './assets/licina-red.jpg', alt: 'Početna strana sajta Dr Ličina Vet' }
     ];
+    // half the loop; needs 3+ projects so the wrap stays beyond LIMIT
+    const SWEEP = data.length * PITCH / 2;
     const span = 2 * SWEEP, phase = this.state.phase;
     const angleOf = (t) => (((t * PITCH + phase) % span) + span) % span - SWEEP;
     const easing = this.target !== null && this.target !== phase;
