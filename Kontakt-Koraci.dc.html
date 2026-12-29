@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Kontakt kao chat</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0}
+.box{position:relative;width:100%;box-sizing:border-box;border-radius:24px;background:#F7F0EE;padding:20px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1px rgba(90,15,30,.08),0 30px 70px -40px rgba(58,9,19,.45);font-family:'Inter Tight',system-ui,sans-serif;color:#12070A}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:#5A0F1E;color:#FBF5F3;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:16px;line-height:1}
+.msg{display:flex;gap:10px;align-items:flex-end}.me{justify-content:flex-end}
+.bub{margin:0;max-width:262px;padding:13px 16px;border-radius:18px 18px 18px 6px;background:#FFFFFF;font-size:16px;line-height:1.45;box-shadow:0 10px 30px -18px rgba(90,15,30,.35)}
+.me .bub{border-radius:18px 18px 6px 18px;background:#5A0F1E;color:#FBF5F3}
+.in{width:100%;box-sizing:border-box;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 18px;border:1.5px solid rgba(90,15,30,.3);border-radius:999px;background:#FFFFFF;font:400 16px 'Inter Tight',sans-serif;color:#6B5357;cursor:text;text-align:left}
+.in b{flex:none;width:40px;height:40px;border-radius:50%;background:#5A0F1E;color:#FBF5F3;display:grid;place-items:center}
+.pop{display:flex;flex-direction:column;gap:12px;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.ok circle,.ok path,.spin{animation:none}.in:active,.qr:active,.go:active{transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:46px}
+.qr{border:0;border-radius:999px;min-height:48px;padding:0 18px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #5A0F1E;font:500 15px 'Inter Tight',sans-serif;color:#5A0F1E;cursor:pointer}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#6B5357}
+.f input,.f textarea{box-sizing:border-box;width:100%;min-height:52px;padding:0 14px;border:1.5px solid rgba(90,15,30,.25);border-radius:14px;background:#FFFFFF;font:400 16px 'Inter Tight',sans-serif;color:#12070A}
+.f textarea{min-height:88px;padding:12px 14px;resize:vertical}
+.go{min-height:52px;border:0;border-radius:999px;background:#5A0F1E;color:#FBF5F3;font:500 16px 'Inter Tight',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.go:disabled{opacity:.7;cursor:progress}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(251,245,243,.35);border-top-color:#FBF5F3;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ok{align-self:center}.ok circle,.ok path{fill:none;stroke:#5A0F1E;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw .5s cubic-bezier(.23,1,.32,1) backwards}
+.ok path{animation-delay:.35s}
+@keyframes draw{from{stroke-dashoffset:1}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.in:active,.qr:active,.go:active{transform:scale(.97)}
+.qr,.in{transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.nazad{align-self:flex-start;min-height:48px;border:0;background:none;padding:0;font:500 14px 'Inter Tight',sans-serif;color:#6B5357;cursor:pointer}
+.qr:focus-visible,.go:focus-visible,.in:focus-visible,.nazad:focus-visible,.f input:focus-visible,.f textarea:focus-visible{outline:2px solid #8E2A3A;outline-offset:2px}
+.zv{position:absolute;right:-6px;top:-84px;width:118px;height:121px;object-fit:contain;pointer-events:none}
+.par{display:flex;flex-direction:column;gap:12px}
+@media (min-width:1025px){.box{border-radius:32px;padding:40px;gap:18px}.av{width:44px;height:44px;font-size:20px}.msg{gap:14px}.bub{max-width:460px;padding:18px 22px;font-size:19px;border-radius:22px 22px 22px 6px}.me .bub{border-radius:22px 22px 6px 22px}.chips{margin-left:58px}.par{display:grid;grid-template-columns:1fr 1fr}.zv{right:-40px;top:-150px;width:210px;height:216px}}
+</style>
+</helmet>
+<div class="box">
+<img class="zv" src="./assets/974d1bdfde43a25049b65da0f6e9aa20.webp" alt="" aria-hidden="true">
+<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">Zdravo, ovde zec. Vi radite svoj posao, a ja se brinem kako on izgleda onima koji vas traže.</p></div>
+<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">Šta vam treba?</p></div>
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="in" onClick="{{ open }}">Napišite šta vam treba...<b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></b></button>
+<p style="margin: 0 0 0 4px; font-size: 13px; color: #6B5357;">Odgovaram istog dana</p>
+</sc-if>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div class="pop"><div class="chips"><button type="button" class="qr" onClick="{{ t0 }}">Novi sajt</button><button type="button" class="qr" onClick="{{ t1 }}">Redizajn sajta</button><button type="button" class="qr" onClick="{{ t2 }}">Statične reklame</button><button type="button" class="qr" onClick="{{ t3 }}">Nešto drugo</button></div></div>
+<button type="button" class="nazad" onClick="{{ reset }}">← Nazad</button>
+</sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div class="pop"><div class="msg me"><p class="bub">{{ topic }}</p></div>
+<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">{{ odgovor }}</p></div>
+<div class="par"><label class="f">Ime<input type="text" autocomplete="name" maxlength="80" value="{{ ime }}" onChange="{{ set_ime }}"></label>
+<label class="f">Telefon<input type="tel" autocomplete="tel" inputmode="tel" maxlength="24" value="{{ tel }}" onChange="{{ set_tel }}"></label></div>
+<div class="par"><label class="f">Mejl (nije obavezno)<input type="email" autocomplete="email" maxlength="120" value="{{ mejl }}" onChange="{{ set_mejl }}"></label>
+<label class="f">Ime firme (nije obavezno)<input type="text" autocomplete="organization" maxlength="120" value="{{ firma }}" onChange="{{ set_firma }}"></label></div>
+<label class="f">Ukratko o poslu (nije obavezno)<textarea maxlength="1000" value="{{ opis }}" onChange="{{ set_opis }}"></textarea></label>
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ zamka }}" onChange="{{ set_zamka }}">
+<sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.45; color: #8E2A3A;">{{ err }}</p></sc-if>
+<button type="button" class="go" disabled="{{ busy }}" onClick="{{ send }}"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span></sc-if>{{ dugme }}</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6B5357;">Podatke koristim samo da vam se javim. <a href="privatnost.html" style="color: #5A0F1E;">Politika privatnosti</a></p></div>
+<button type="button" class="nazad" onClick="{{ back }}">← Nazad</button>
+</sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div class="pop"><div class="msg me"><p class="bub">{{ topic }}</p></div>
+<svg class="ok" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="Poslato"><circle cx="28" cy="28" r="25" pathLength="1"></circle><path d="M17 29l8 8 15-17" pathLength="1"></path></svg>
+<div class="msg" role="status"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">Hvala, {{ hvala }}. Javiću se.</p></div>
+<sc-if value="{{ nacrt }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 0 46px; font-size: 13px; color: #6B5357;">Ovo je nacrt: upit se još nigde ne šalje.</p></sc-if></div>
+<button type="button" class="nazad" onClick="{{ reset }}">Nazad na početak</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"korak":{"editor":null},"$preview":{"width":358,"height":330}}'>
+// Formspree adresa forme (https://formspree.io/f/...). Prazno = nacrt, ništa se ne šalje.
+const FORMA = 'https://formspree.io/f/xyejopdn';
+class Component extends DCLogic {
+async posalji(tema) {
+const st = this.state || {};
+const d = (k) => (st[k] || '').trim();
+const greska = (err) => this.setState({ err, busy: false });
+if (this.slanje) return;
+if (d('ime').length < 2 || !/^[+(0-9][0-9 ()\/.-]{5,23}$/.test(d('tel'))) return greska('Upišite ime i ispravan broj telefona.');
+if (d('mejl') && !/^\S+@\S+\.\S+$/.test(d('mejl'))) return greska('Proverite mejl adresu ili ostavite polje prazno.');
+if (!FORMA) return this.setState({ step: 3, err: '' });
+// ograničenje u pregledaču: jedan upit u minutu. Pravo ograničenje je na Formspree-u.
+let ranije = 0; try { ranije = Number(localStorage.getItem('zec-upit')) || 0; } catch (e) {}
+if (Date.now() - ranije < 60000) return greska('Upit je upravo poslat. Sačekajte minut pa probajte ponovo.');
+this.slanje = true; this.setState({ busy: true, err: '' });
+const podaci = { _subject: 'Upit sa sajta: ' + tema, tema, ime: d('ime'), telefon: d('tel'), email: d('mejl'), firma: d('firma'), opis: d('opis'), _gotcha: d('zamka') };
+for (const k in podaci) if (!podaci[k]) delete podaci[k];
+// AbortController radi i na starijem Safari-ju, AbortSignal.timeout ne
+const prekid = new AbortController(); const rok = setTimeout(() => prekid.abort(), 12000);
+try {
+const r = await fetch(FORMA, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, signal: prekid.signal, body: JSON.stringify(podaci) });
+if (!r.ok) throw new Error(r.status);
+try { localStorage.setItem('zec-upit', Date.now()); } catch (e) {}
+this.setState({ step: 3, busy: false });
+} catch (e) { greska('Upit nije poslat. Pokušajte ponovo ili pozovite 063 135 7785.'); }
+clearTimeout(rok);
+this.slanje = false;
+}
+componentDidMount() { this.tema = (e) => this.setState({ step: 2, t: e.detail }); window.addEventListener('zec-tema', this.tema); }
+componentWillUnmount() { window.removeEventListener('zec-tema', this.tema); }
+renderVals() {
+const T = ['Novi sajt', 'Redizajn sajta', 'Statične reklame', 'Nešto drugo'];
+const st = this.state || {};
+const demo = Number(this.props.korak || 0);
+const step = st.step ?? demo;
+const t = st.t ?? 0;
+const v = {
+topic: T[t], odgovor: ['Može. Prvo dobijate besplatan nacrt.', 'Može. Prvo besplatno proverim sajt koji imate.', 'Može. Prve tri reklame su besplatne.', 'Može.'][t] + ' Ostavite podatke i zvaću vas.', err: st.err || '', busy: !!st.busy, dugme: st.busy ? 'Šaljem...' : 'Pošalji', nacrt: !FORMA, hvala: (st.ime || '').trim() || '[Ime]',
+open: () => this.setState({ step: 1 }),
+back: () => this.setState({ step: 1, err: '' }),
+reset: () => this.setState({ step: 0, ime: '', tel: '', mejl: '', firma: '', opis: '', zamka: '', err: '' }),
+send: () => this.posalji(T[t])
+};
+for (const k of ['ime', 'tel', 'mejl', 'firma', 'opis', 'zamka']) { v[k] = st[k] || ''; v['set_' + k] = (e) => this.setState({ [k]: e.target.value }); }
+for (let i = 0; i < 4; i++) { v['s' + i] = step === i; v['t' + i] = () => this.setState({ step: 2, t: i }); }
+return v;
+}
+}
+</script>
+</body>
+</html>
