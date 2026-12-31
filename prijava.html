@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prvi korak je besplatan | zec.</title>
+<meta name="description" content="Tri kratka pitanja, pa birate: nacrt stranice, provera sajta ili 3 reklame.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5A0F1E">
+<meta property="og:title" content="Prvi korak je besplatan | zec.">
+<meta property="og:image" content="https://cze45.github.io/zec/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F7F0EE}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.go:disabled{opacity:.7;cursor:progress}
+a{color:#5A0F1E}a:hover{color:#8E2A3A}
+.q{min-height:56px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border:0;border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(90,15,30,.25);font:500 16px 'Inter Tight',system-ui,sans-serif;color:#12070A;text-align:left;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.q.on{box-shadow:inset 0 0 0 2px #5A0F1E;background:#FBEFF0}
+.in{box-sizing:border-box;width:100%;min-height:56px;padding:0 16px;border:1.5px solid rgba(90,15,30,.25);border-radius:16px;background:#FFFFFF;font:400 16px 'Inter Tight',system-ui,sans-serif;color:#12070A}
+.go{min-height:56px;width:100%;border:0;border-radius:999px;background:#5A0F1E;color:#FBF5F3;font:500 16px 'Inter Tight',system-ui,sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.tx{border:0;background:none;min-height:44px;padding:0;font:400 14px 'Inter Tight',system-ui,sans-serif;color:#6B5357;cursor:pointer}
+.q:active,.go:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.q,.go{transition:none}.q:active,.go:active{transform:none}}
+.cta{cursor:pointer;font-family:'Inter Tight',system-ui,sans-serif}.cta:active{transform:scale(.97)}.cta:focus-visible{outline:3px solid #D98A93;outline-offset:3px}@keyframes p{0%{box-shadow:0 0 0 0 rgba(251,245,243,.45)}70%,100%{box-shadow:0 0 0 18px rgba(251,245,243,0)}}.puls{animation:p 2.4s cubic-bezier(.23,1,.32,1) infinite}.skok{animation:s .8s cubic-bezier(.23,1,.32,1) both}@keyframes s{from{opacity:0;transform:translate(90px,-50px) rotate(10deg)}}@media (prefers-reduced-motion:reduce){.puls,.skok{animation:none}.cta:active{transform:none}}
+/* prelazi izmedju koraka: jedan stil svuda */
+.fwd{animation:fwd .32s cubic-bezier(.23,1,.32,1) both}.bk{animation:bk .32s cubic-bezier(.23,1,.32,1) both}
+.out-fwd{opacity:0;transform:translateX(-24px)}.out-bk{opacity:0;transform:translateX(24px)}
+.scr,.korak{transition:opacity .18s ease,transform .18s cubic-bezier(.23,1,.32,1)}
+.korak{display:flex;flex-direction:column;gap:20px;flex:1}
+@keyframes fwd{from{opacity:0;transform:translateX(24px)}}@keyframes bk{from{opacity:0;transform:translateX(-24px)}}
+.fill{height:4px;border-radius:4px;background:#5A0F1E;transform-origin:0 50%;transition:transform .6s cubic-bezier(.77,0,.175,1);animation:fill .6s cubic-bezier(.77,0,.175,1)}
+@keyframes fill{from{transform:scaleX(0)}}
+/* odziv na klik */
+.q,.go,.tx,.cta{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.q{transition:transform .12s ease-out,background-color .2s ease,box-shadow .2s ease}
+.tx:active{transform:scale(.95)}.cta{transition:transform .12s ease-out}
+@media (hover:hover) and (pointer:fine){.q:hover{background:#FBEFF0}.go:hover{background:#6E1A2D}}
+/* slanje: slova i strelica se skupe u krug, pa kvacica */
+.send{position:relative;align-self:center;height:56px;flex:none;overflow:hidden;transition:width .4s cubic-bezier(.77,0,.175,1),transform .12s ease-out}
+.send.spin,.send.done{width:56px}.send:disabled{opacity:1}
+.ring,.send svg{position:absolute;inset:0;margin:auto}
+.ring i{position:absolute;left:50%;top:50%;width:20px;margin:-10px 0 0 -10px;line-height:20px;text-align:center;font-style:normal;transform:rotate(0deg) translate(var(--x),0px);transition:transform .45s cubic-bezier(.77,0,.175,1),opacity .25s ease}
+.spin .ring,.done .ring{animation:rot .7s linear .3s infinite}
+.spin .ring i,.done .ring i{transform:rotate(var(--a)) translate(0px,-17px);font-size:11px;opacity:0;transition:transform .45s cubic-bezier(.77,0,.175,1),opacity .3s ease .65s}
+.send svg{width:36px;height:36px;fill:none;stroke:#FBF5F3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
+.arc circle{stroke-dasharray:1;stroke-dashoffset:.72;transition:stroke-dashoffset .35s cubic-bezier(.23,1,.32,1)}
+.spin .arc{opacity:1;transition:opacity .3s ease .7s;animation:rot .8s linear infinite}
+.done .arc{opacity:1}.done .arc circle{stroke-dashoffset:0}
+.chk path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s cubic-bezier(.23,1,.32,1) .2s}
+.done .chk{opacity:1}.done .chk path{stroke-dashoffset:0}
+.done .ring{visibility:hidden}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fwd,.bk,.fill{animation:none}.out-fwd,.out-bk{transform:none}.send,.ring i,.fill{transition:none}.spin .ring,.done .ring{animation:none;visibility:hidden}}
+.u{animation:u .5s cubic-bezier(.23,1,.32,1) both}@keyframes u{from{opacity:0;transform:translateY(14px)}}.crta{stroke-dasharray:1;animation:c 1.6s cubic-bezier(.77,0,.175,1) .3s both}@keyframes c{from{stroke-dashoffset:1}}@media (prefers-reduced-motion:reduce){.u,.crta{animation:none}}
+</style>
+</helmet>
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<main class="scr {{ anim }}" class="scr {{ anim0 }}" style="box-sizing:border-box;width:100%;min-height:100svh;padding:0 max(0px,calc(50% - 240px));display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(120% 60% at 50% 40%,#6E1A2D 0%,#5A0F1E 55%,#470A17 100%);font-family:'Inter Tight',system-ui,sans-serif"><div style="padding:24px 22px 0"><strong style="font-weight:500;font-size:24px;letter-spacing:-.04em;color:#FBF5F3">zec<span style="color:#D98A93">.</span></strong></div><div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:18px;padding:0 22px"><h1 style="margin:0;font-weight:300;font-size:clamp(44px,14vw,56px);line-height:1.02;letter-spacing:-.04em;color:#FBF5F3">Prvi korak je besplatan</h1><p style="margin:0;max-width:330px;font-size:16px;line-height:1.5;color:#EBCFD3">Tri kratka pitanja, pa birate: nacrt stranice, provera sajta ili 3 reklame.</p><img class="skok" src="assets/zec-skok.webp" alt="Porcelanski zec u skoku" style="display:block;width:min(330px,88vw,44svh);margin:6px 0 -34px;scale:-1 1"><button class="puls cta" onClick="{{ next }}" style="position:relative;z-index:2;width:100%;height:92px;flex:none;border:0;border-radius:999px;background:#FBF5F3;color:#5A0F1E;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 36px;font-weight:500;font-size:30px">Krenimo<span style="width:72px;height:72px;border-radius:50%;background:#5A0F1E;color:#FBF5F3;display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></span></button></div><div style="display:flex;flex-direction:column;padding:0 22px 18px"><a href="./" target="_blank" rel="noopener" style="align-self:center;min-height:44px;display:flex;align-items:center;font-size:15px;color:#FBF5F3">Pogledajte radove ↗</a></div></main>
+</sc-if>
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<main class="scr {{ anim }}" style="box-sizing:border-box;width:100%;min-height:100svh;padding:0 max(0px,calc(50% - 240px));display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(120% 60% at 50% 40%,#6E1A2D 0%,#5A0F1E 55%,#470A17 100%);font-family:'Inter Tight',system-ui,sans-serif"><div style="padding:24px 22px 0;display:flex;flex-direction:column;gap:14px"><strong style="font-weight:500;font-size:24px;letter-spacing:-.04em;color:#FBF5F3">zec<span style="color:#D98A93">.</span></strong><h1 style="margin:10px 0 0;font-weight:300;font-size:clamp(44px,14vw,56px);line-height:1;letter-spacing:-.04em;color:#FBF5F3">Hvala na vremenu</h1><p role="status" style="margin:0;font-size:17px;color:#EBCFD3">Prijava je stigla. Evo šta sledi.</p></div><div style="position:relative;height:500px;flex:none;margin-top:6px"><svg width="100%" height="500" viewBox="0 0 390 500" preserveAspectRatio="none" fill="none" style="position:absolute;inset:0" aria-hidden="true"><path class="crta" pathLength="1" d="M52 70 C52 180 338 140 338 250 C338 360 52 320 52 430" stroke="rgba(251,245,243,.45)" stroke-width="3" stroke-linecap="round"></path></svg><ol style="list-style:none;margin:0;padding:0"><li><span class="u" aria-hidden="true" style="animation-delay:0.3s;position:absolute;left:calc(13.333% - 30px);top:40px;width:60px;height:60px;border-radius:50%;background:#FBF5F3;color:#5A0F1E;box-shadow:0 0 0 6px rgba(251,245,243,.14);display:grid;place-items:center;font-size:24px;font-weight:500">1</span><div class="u" style="animation-delay:0.4s;position:absolute;left:calc(13.333% + 46px);right:10px;top:10px;height:120px;display:flex;flex-direction:row;align-items:center;gap:6px"><div style="flex:1;text-align:left"><strong style="display:block;font-weight:500;font-size:19px;color:#FBF5F3">Poziv</strong><span style="font-size:15px;line-height:1.4;color:#EBCFD3">Zovem Vas da zakažemo termin za razgovor.</span></div><img src="assets/hvala-koverta.webp" alt="" style="width:96px;height:96px;object-fit:contain"></div></li><li><span class="u" aria-hidden="true" style="animation-delay:0.8500000000000001s;position:absolute;left:calc(86.667% - 30px);top:220px;width:60px;height:60px;border-radius:50%;background:#FBF5F3;color:#5A0F1E;box-shadow:0 0 0 6px rgba(251,245,243,.14);display:grid;place-items:center;font-size:24px;font-weight:500">2</span><div class="u" style="animation-delay:0.9500000000000001s;position:absolute;left:10px;right:calc(13.333% + 46px);top:190px;height:120px;display:flex;flex-direction:row-reverse;align-items:center;gap:6px"><div style="flex:1;text-align:right"><strong style="display:block;font-weight:500;font-size:19px;color:#FBF5F3">Razgovor</strong><span style="font-size:15px;line-height:1.4;color:#EBCFD3">Kratko pričamo o Vašem poslu.</span></div><img src="assets/hvala-razgovor.webp" alt="" style="width:96px;height:96px;object-fit:contain"></div></li><li><span class="u" aria-hidden="true" style="animation-delay:1.4000000000000001s;position:absolute;left:calc(13.333% - 30px);top:400px;width:60px;height:60px;border-radius:50%;background:#FBF5F3;color:#5A0F1E;box-shadow:0 0 0 6px rgba(251,245,243,.14);display:grid;place-items:center;font-size:24px;font-weight:500">3</span><div class="u" style="animation-delay:1.5000000000000002s;position:absolute;left:calc(13.333% + 46px);right:10px;top:370px;height:120px;display:flex;flex-direction:row;align-items:center;gap:6px"><div style="flex:1;text-align:left"><strong style="display:block;font-weight:500;font-size:19px;color:#FBF5F3">Vaša usluga</strong><span style="font-size:15px;line-height:1.4;color:#EBCFD3">Dobijate besplatnu uslugu koju ste izabrali.</span></div><img src="assets/zec-skok.webp" alt="" style="width:96px;height:96px;object-fit:contain;scale:-1 1"></div></li></ol></div><a href="./" target="_blank" rel="noopener" style="margin-top:auto;align-self:center;min-height:44px;display:flex;align-items:center;font-size:15px;color:#FBF5F3;padding-bottom:18px">Pogledajte radove ↗</a></main>
+</sc-if>
+<sc-if value="{{ rest }}" hint-placeholder-val="{{ false }}">
+<main style="box-sizing:border-box;width:100%;max-width:480px;min-height:100svh;margin:0 auto;padding:24px 22px 32px;display:flex;flex-direction:column;gap:20px;background:#F7F0EE;font-family:'Inter Tight',system-ui,sans-serif;color:#12070A">
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<strong style="font-weight:500;font-size:24px;letter-spacing:-.04em">zec<span style="color:#8E2A3A">.</span></strong>
+<sc-if value="{{ inSteps }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#6B5357">Korak {{ step }} od 4</span></sc-if>
+</header>
+
+<sc-if value="{{ inSteps }}" hint-placeholder-val="{{ false }}"><div style="height:4px;border-radius:4px;background:rgba(90,15,30,.12)"><div class="fill" style="transform:scaleX({{ bar }})"></div></div></sc-if>
+
+
+
+<div class="korak {{ anim }}">
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0;font-weight:500;font-size:28px;line-height:1.2">Čime se bavite i u kom mestu?</h2>
+<input class="in" aria-label="Čime se bavite i u kom mestu" maxlength="120" placeholder="npr. frizerski salon, Bijeljina" value="{{ posao }}" onChange="{{ setPosao }}">
+<button class="go" onClick="{{ next }}">Dalje →</button>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0;font-weight:500;font-size:28px;line-height:1.2">Kako Vas je našao poslednji novi kupac?</h2>
+<div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{ nasli }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span aria-hidden="true">→</span></button></sc-for></div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0;font-weight:500;font-size:28px;line-height:1.2">Izaberite besplatnu uslugu</h2>
+<div style="display:flex;flex-direction:column;gap:10px"><sc-for list="{{ treba }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span aria-hidden="true">→</span></button></sc-for></div>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<h2 style="margin:0;font-weight:500;font-size:28px;line-height:1.2">Kome da se javim?</h2>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#6B5357">Ime<input class="in" autocomplete="name" maxlength="80" value="{{ ime }}" onChange="{{ setIme }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#6B5357">Telefon<input class="in" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" value="{{ tel }}" onChange="{{ setTel }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#6B5357">Imate li sajt, Instagram, Facebook ili slično? (nije obavezno)<input class="in" maxlength="120" autocapitalize="none" value="{{ veza }}" onChange="{{ setVeza }}"></label>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45"><input type="checkbox" checked="{{ da }}" onChange="{{ setDa }}" style="flex:none;width:22px;height:22px;margin:0;accent-color:#5A0F1E"><span>Slažem se da me zec. pozove ili mi piše povodom ovog upita. <a href="privatnost.html" target="_blank" rel="noopener">Privatnost ↗</a></span></label>
+<sc-if value="{{ greska }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:14px;color:#8E2A3A">{{ greska }}</p></sc-if>
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ zamka }}" onChange="{{ setZamka }}">
+<button class="go send {{ faza }}" aria-label="Pošalji" disabled="{{ busy }}" onClick="{{ send }}"><span class="ring" aria-hidden="true"><i style="--x:-33.5px;--a:0deg">P</i><i style="--x:-23px;--a:45deg">o</i><i style="--x:-13.5px;--a:90deg">š</i><i style="--x:-4px;--a:135deg">a</i><i style="--x:3px;--a:180deg">l</i><i style="--x:7.5px;--a:225deg">j</i><i style="--x:12px;--a:270deg">i</i><i style="--x:31px;--a:315deg">→</i></span><svg class="arc" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="1"></circle></svg><svg class="chk" viewBox="0 0 36 36" aria-hidden="true"><path pathLength="1" d="M11 18.5l5 5 9-10"></path></svg></button>
+</sc-if>
+
+
+
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><div style="margin-top:auto;display:flex;justify-content:space-between;gap:12px"><button class="tx" onClick="{{ back }}">← Nazad</button><button class="tx" onClick="{{ reset }}">Nazad na početak</button></div></sc-if>
+</div>
+</main>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"korak":{"editor":"int","default":0,"min":0,"max":5},"$preview":{"width":390,"height":844}}'>
+const cekaj = (ms) => new Promise((r) => setTimeout(r, ms));
+class Component extends DCLogic {
+korakSada() { return (this.state || {}).step ?? Number(this.props.korak ?? 0); }
+async idi(n) {
+if (this.menja) return;
+this.menja = true;
+const dir = n > this.korakSada() ? 'fwd' : 'bk';
+this.setState({ dir, out: true });
+await cekaj(180);
+this.setState({ step: n, out: false, greska: '', faza: '' });
+window.scrollTo(0, 0);
+this.menja = false;
+}
+// slanje; vraća '' kad uspe, inače poruku. Na kanvasu se ništa ne šalje.
+async isporuci() {
+const s = this.state || {};
+const d = (k) => (s[k] || '').trim();
+// ograničenje u pregledaču: jedan upit u minutu. Pravo ograničenje je na Formspree-u.
+let ranije = 0; try { ranije = Number(localStorage.getItem('zec-upit')) || 0; } catch (e) {}
+if (Date.now() - ranije < 60000) return 'Upit je upravo poslat. Sačekajte minut pa probajte ponovo.';
+const podaci = { _subject: 'Prijava sa upitnika', posao: d('posao'), kupac: d('nasli'), treba: d('treba'), ime: d('ime'), telefon: d('tel'), sajt_ili_profil: d('veza'), saglasnost: 'da', _gotcha: d('zamka') };
+for (const k in podaci) if (!podaci[k]) delete podaci[k];
+const prekid = new AbortController(); const rok = setTimeout(() => prekid.abort(), 12000);
+try {
+const r = await fetch('https://formspree.io/f/xyejopdn', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, signal: prekid.signal, body: JSON.stringify(podaci) });
+if (!r.ok) throw new Error(r.status);
+try { localStorage.setItem('zec-upit', Date.now()); } catch (e) {}
+return '';
+} catch (e) { return 'Upit nije poslat. Pokušajte ponovo ili pozovite 063 135 7785.'; }
+finally { clearTimeout(rok); }
+}
+async posalji() {
+const s = this.state || {};
+if (s.faza) return;
+if ((s.ime || '').trim().length < 2) return this.setState({ greska: 'Upišite ime.' });
+if ((s.tel || '').replace(/\D/g, '').length < 8) return this.setState({ greska: 'Upišite broj telefona.' });
+if (!s.da) return this.setState({ greska: 'Potvrdite da smem da Vam se javim.' });
+this.setState({ faza: 'spin', greska: '' });
+const [greska] = await Promise.all([this.isporuci(), cekaj(1600)]);
+if (greska) return this.setState({ faza: '', greska });
+this.setState({ faza: 'done' });
+await cekaj(1100);
+this.idi(5);
+}
+renderVals() {
+const s = this.state || {};
+const step = this.korakSada();
+const anim = s.out ? 'out-' + s.dir : (s.dir || '');
+const opts = (key, list, then) => list.map((label) => ({ label, cls: s[key] === label ? 'q on' : 'q', pick: async () => { if (this.menja) return; this.setState({ [key]: label }); await cekaj(160); this.idi(then); } }));
+return {
+step, bar: step / 4, inSteps: step >= 1 && step <= 4, canBack: step >= 1 && step <= 4 && !s.faza,
+s0: step === 0, rest: step !== 0 && step !== 5, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
+anim, anim0: step === 0 ? anim : '',
+posao: s.posao || '', veza: s.veza || '', setVeza: (e) => this.setState({ veza: e.target.value }), ime: s.ime || '', tel: s.tel || '', da: !!s.da, greska: s.greska || '',
+faza: s.faza || '', busy: !!s.faza,
+setPosao: (e) => this.setState({ posao: e.target.value }),
+setIme: (e) => this.setState({ ime: e.target.value }),
+setTel: (e) => this.setState({ tel: e.target.value }),
+setDa: (e) => this.setState({ da: e.target.checked }),
+nasli: opts('nasli', ['Preporuka', 'Video je radnju ili tablu', 'Instagram ili Facebook', 'TikTok', 'Google ili Google mape', 'Oglas (KupujemProdajem, Halo oglasi)', 'Drugo'], 3),
+treba: opts('treba', ['Nacrt sajta', 'Provera postojećeg sajta', '3 reklame'], 4),
+next: () => this.idi(step + 1), back: () => this.idi(step - 1),
+reset: async () => { await this.idi(0); this.setState({ posao: '', nasli: '', treba: '', ime: '', tel: '', veza: '', da: false }); },
+send: () => this.posalji(), zamka: s.zamka || '', setZamka: (e) => this.setState({ zamka: e.target.value }),
+};
+}
+}
+</script>
+</body>
+</html>

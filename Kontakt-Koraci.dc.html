@@ -14,7 +14,7 @@
 <style>
 body{margin:0}
 .box{position:relative;width:100%;box-sizing:border-box;border-radius:24px;background:#F7F0EE;padding:20px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1px rgba(90,15,30,.08),0 30px 70px -40px rgba(58,9,19,.45);font-family:'Inter Tight',system-ui,sans-serif;color:#12070A}
-.av{flex:none;width:36px;height:36px;border-radius:50%;background:#5A0F1E;color:#FBF5F3;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:16px;line-height:1}
+.av{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px rgba(90,15,30,.18)}
 .msg{display:flex;gap:10px;align-items:flex-end}.me{justify-content:flex-end}
 .bub{margin:0;max-width:262px;padding:13px 16px;border-radius:18px 18px 18px 6px;background:#FFFFFF;font-size:16px;line-height:1.45;box-shadow:0 10px 30px -18px rgba(90,15,30,.35)}
 .me .bub{border-radius:18px 18px 6px 18px;background:#5A0F1E;color:#FBF5F3}
@@ -42,13 +42,13 @@ body{margin:0}
 .qr:focus-visible,.go:focus-visible,.in:focus-visible,.nazad:focus-visible,.f input:focus-visible,.f textarea:focus-visible{outline:2px solid #8E2A3A;outline-offset:2px}
 .zv{position:absolute;right:-6px;top:-84px;width:118px;height:121px;object-fit:contain;pointer-events:none}
 .par{display:flex;flex-direction:column;gap:12px}
-@media (min-width:1025px){.box{border-radius:32px;padding:40px;gap:18px}.av{width:44px;height:44px;font-size:20px}.msg{gap:14px}.bub{max-width:460px;padding:18px 22px;font-size:19px;border-radius:22px 22px 22px 6px}.me .bub{border-radius:22px 22px 6px 22px}.chips{margin-left:58px}.par{display:grid;grid-template-columns:1fr 1fr}.zv{right:-40px;top:-150px;width:210px;height:216px}}
+@media (min-width:1025px){.box{border-radius:32px;padding:40px;gap:18px}.av{width:44px;height:44px}.msg{gap:14px}.bub{max-width:460px;padding:18px 22px;font-size:19px;border-radius:22px 22px 22px 6px}.me .bub{border-radius:22px 22px 6px 22px}.chips{margin-left:58px}.par{display:grid;grid-template-columns:1fr 1fr}.zv{right:-40px;top:-150px;width:210px;height:216px}}
 </style>
 </helmet>
 <div class="box">
 <img class="zv" src="./assets/974d1bdfde43a25049b65da0f6e9aa20.webp" alt="" aria-hidden="true">
-<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">Zdravo, ovde zec. Vi radite svoj posao, a ja se brinem kako on izgleda onima koji vas traže.</p></div>
-<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">Šta vam treba?</p></div>
+<div class="msg"><img class="av" src="./assets/profil-zec.png" alt="" width="36" height="36"><p class="bub">Zdravo, ovde zec. Vi radite svoj posao, a ja se brinem kako on izgleda onima koji vas traže.</p></div>
+<div class="msg"><img class="av" src="./assets/profil-zec.png" alt="" width="36" height="36"><p class="bub">Šta vam treba?</p></div>
 <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
 <button type="button" class="in" onClick="{{ open }}">Napišite šta vam treba...<b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></b></button>
 <p style="margin: 0 0 0 4px; font-size: 13px; color: #6B5357;">Odgovaram istog dana</p>
@@ -59,7 +59,7 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
 <div class="pop"><div class="msg me"><p class="bub">{{ topic }}</p></div>
-<div class="msg"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">{{ odgovor }}</p></div>
+<div class="msg"><img class="av" src="./assets/profil-zec.png" alt="" width="36" height="36"><p class="bub">{{ odgovor }}</p></div>
 <div class="par"><label class="f">Ime<input type="text" autocomplete="name" maxlength="80" value="{{ ime }}" onChange="{{ set_ime }}"></label>
 <label class="f">Telefon<input type="tel" autocomplete="tel" inputmode="tel" maxlength="24" value="{{ tel }}" onChange="{{ set_tel }}"></label></div>
 <div class="par"><label class="f">Mejl (nije obavezno)<input type="email" autocomplete="email" maxlength="120" value="{{ mejl }}" onChange="{{ set_mejl }}"></label>
@@ -74,7 +74,7 @@ body{margin:0}
 <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
 <div class="pop"><div class="msg me"><p class="bub">{{ topic }}</p></div>
 <svg class="ok" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="Poslato"><circle cx="28" cy="28" r="25" pathLength="1"></circle><path d="M17 29l8 8 15-17" pathLength="1"></path></svg>
-<div class="msg" role="status"><span class="av" aria-hidden="true">z<span style="color: #D98A93;">.</span></span><p class="bub">Hvala, {{ hvala }}. Javiću se.</p></div>
+<div class="msg" role="status"><img class="av" src="./assets/profil-zec.png" alt="" width="36" height="36"><p class="bub">Hvala, {{ hvala }}. Javiću se.</p></div>
 <sc-if value="{{ nacrt }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 0 46px; font-size: 13px; color: #6B5357;">Ovo je nacrt: upit se još nigde ne šalje.</p></sc-if></div>
 <button type="button" class="nazad" onClick="{{ reset }}">Nazad na početak</button>
 </sc-if>
