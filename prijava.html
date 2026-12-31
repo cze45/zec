@@ -85,7 +85,8 @@ a{color:#5A0F1E}a:hover{color:#8E2A3A}
 <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
 <h2 style="margin:0;font-weight:500;font-size:28px;line-height:1.2">Čime se bavite i u kom mestu?</h2>
 <input class="in" aria-label="Čime se bavite i u kom mestu" maxlength="120" placeholder="npr. frizerski salon, Bijeljina" value="{{ posao }}" onChange="{{ setPosao }}">
-<button class="go" onClick="{{ next }}">Dalje →</button>
+<sc-if value="{{ greska }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:14px;color:#8E2A3A">{{ greska }}</p></sc-if>
+<button class="go" onClick="{{ dalje }}">Dalje →</button>
 </sc-if>
 
 <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
@@ -141,7 +142,7 @@ const podaci = { _subject: 'Prijava sa upitnika', posao: d('posao'), kupac: d('n
 for (const k in podaci) if (!podaci[k]) delete podaci[k];
 const prekid = new AbortController(); const rok = setTimeout(() => prekid.abort(), 12000);
 try {
-const r = await fetch('https://formspree.io/f/xyejopdn', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, signal: prekid.signal, body: JSON.stringify(podaci) });
+const r = await fetch('https://formspree.io/f/mvkryawy', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, signal: prekid.signal, body: JSON.stringify(podaci) });
 if (!r.ok) throw new Error(r.status);
 try { localStorage.setItem('zec-upit', Date.now()); } catch (e) {}
 return '';
@@ -172,13 +173,13 @@ s0: step === 0, rest: step !== 0 && step !== 5, s1: step === 1, s2: step === 2, 
 anim, anim0: step === 0 ? anim : '',
 posao: s.posao || '', veza: s.veza || '', setVeza: (e) => this.setState({ veza: e.target.value }), ime: s.ime || '', tel: s.tel || '', da: !!s.da, greska: s.greska || '',
 faza: s.faza || '', busy: !!s.faza,
-setPosao: (e) => this.setState({ posao: e.target.value }),
+setPosao: (e) => this.setState({ posao: e.target.value, greska: '' }),
 setIme: (e) => this.setState({ ime: e.target.value }),
 setTel: (e) => this.setState({ tel: e.target.value }),
 setDa: (e) => this.setState({ da: e.target.checked }),
 nasli: opts('nasli', ['Preporuka', 'Video je radnju ili tablu', 'Instagram ili Facebook', 'TikTok', 'Google ili Google mape', 'Oglas (KupujemProdajem, Halo oglasi)', 'Drugo'], 3),
 treba: opts('treba', ['Nacrt sajta', 'Provera postojećeg sajta', '3 reklame'], 4),
-next: () => this.idi(step + 1), back: () => this.idi(step - 1),
+next: () => this.idi(step + 1), dalje: () => (s.posao || '').trim().length < 2 ? this.setState({ greska: 'Upišite čime se bavite i u kom mestu.' }) : this.idi(2), back: () => this.idi(step - 1),
 reset: async () => { await this.idi(0); this.setState({ posao: '', nasli: '', treba: '', ime: '', tel: '', veza: '', da: false }); },
 send: () => this.posalji(), zamka: s.zamka || '', setZamka: (e) => this.setState({ zamka: e.target.value }),
 };
